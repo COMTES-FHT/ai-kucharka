@@ -58,35 +58,59 @@ heat_number_labels = [
 # Material / Heat No. jsou v jedné buňce.
 material_heat_number_labels = [
     "Material / Heat No.",
+    "Material/Heat No.",
     "Material / Heat number",
+    "Material/Heat number",
+    "Material/ Heat number",
+    "Material /Heat number",
+    "Material / Heat No",
+    "Material/ Heat No.",
+    "Material / Heat No.",
     "Materiál / Číslo tavby",
     "Werkstoff / Schmelzenummer",
 ]
+
 job_number_note_labels = [
     "Job number / Note",
     "Auftragsnummer / Note",
 ]
 
-# NOVÉ – Varianta 5 (Pouze DE)
+# DE
 job_number_drawing_labels = [
     "Auftragsnummer / Zeichnungsnummer",
     "AuftragsNo./ZeichnungsNo.",
+    "Job No./Drawing No.",
+    "Job No. / Drawing No.",
 ]
 
-# NOVÉ – Varianta 5 (Pouze DE)
+# DE
 heat_number_material_labels = [
     "Schmelzennummer / Werkstoff",
     "SchmelzeNo./Werkstoff",
     "Werkstoff/Schmelzenummer",
+    "Heat No. / Material",
+    "Heat No./Material",
+    "Heat No. /Material",
+    "Heat No./ Material",
 ]
+
 
 # NOVÉ – Varianta 3 (Pouze CZ)
 job_number_material_labels = [
     "Číslo zakázky / Materiál",
+    "Job number / Material",
+    "Job number/ Material",
+    "Job number /Material",
+    "Job number/Material",
+    "Číslo zakázky / Materiál",
+    "Job No. / Material",
+    "Job No./Material",
 ]
 
 material_drawing_labels = [
     "Material / Drawing No.",
+    "Material/Drawing No.",
+    "Material/Drawing No. ",
 ]
 
 # Textový požadavek zákazníka.
@@ -219,6 +243,17 @@ class CPFWordFile(WordFile):
             if values
         }
 
+        # Odstranění neplatných hodnot z heat_number
+        if result.get("heat_number"):
+            result["heat_number"] = [
+                value
+                for value in result["heat_number"]
+                if str(value).strip().lower() != "specimen"
+            ]
+
+            if not result["heat_number"]:
+                del result["heat_number"]
+
         # ---------------------------------------------------------
         # VARIANTA 2
         # Material / Heat No.
@@ -270,7 +305,7 @@ class CPFWordFile(WordFile):
         if material_drawing:
             for value in material_drawing[:1]:
                 if " / " in value:
-                    material, drawing_number = value.split(" / ", 1)
+                    material, drawing_number = value.split("/", 1)
 
                     result["material"] = [material.strip()]
                     result["drawing_number"] = [drawing_number.strip()]
@@ -278,12 +313,11 @@ class CPFWordFile(WordFile):
         job_number_drawing = self.find_values_next_to_labels(
             job_number_drawing_labels
         )
-        
 
         if job_number_drawing:
             for value in job_number_drawing[:1]:
-                if " / " in value:
-                    job_number, drawing_number = value.split(" / ", 1)
+                if "/" in value:
+                    job_number, drawing_number = value.split("/", 1)
 
                     result["job_number"] = [job_number.strip()]
                     result["drawing_number"] = [drawing_number.strip()]
@@ -310,17 +344,46 @@ class CPFWordFile(WordFile):
                         result["heat_number"] = [first.strip()]
                         result["material"] = [second.strip()]
 
+        # Job number / Material – společná buňka v hlavičce
         job_number_material = self.find_values_next_to_labels(
             job_number_material_labels
         )
 
-        if job_number_material:
-            for value in job_number_material[:1]:
-                if " / " in value:
-                    job_number, material = value.split(" / ", 1)
+        # Zkusíme najít hodnotu přímo v tabulkách Wordu,
+        # pokud standardní hledání neuspělo.
+        if not job_number_material:
+            for table in self.tables:
+                for row in table.table:
+                    for i, cell in enumerate(row):
+                        if cell is None:
+                            continue
 
-                    result["job_number"] = [job_number.strip()]
-                    result["material"] = [material.strip()]
+                        label = str(cell).strip().lower()
+
+                        if (
+                            "job number" in label
+                            and "material" in label
+                            and i + 1 < len(row)
+                        ):
+                            job_number_material.append(
+                                str(row[i + 1]).strip()
+                            )
+                            break
+
+                    if job_number_material:
+                        break
+
+                if job_number_material:
+                    break
+
+        if job_number_material:
+            value = job_number_material[0]
+
+            if "/" in value:
+                job_number, material = value.split("/", 1)
+
+                result["job_number"] = [job_number.strip()]
+                result["material"] = [material.strip()]
 
    
         # ---------------------------------------------------------

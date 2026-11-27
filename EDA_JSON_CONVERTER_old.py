@@ -742,16 +742,6 @@ def convert_file(
 
     )
 
-    customer_requirement = (
-
-        record.get(
-
-            "customer_requirement"
-
-        )
-
-    )
-
     # ========================================================
 
     # LAB ORDER
@@ -1284,19 +1274,13 @@ def convert_file(
 
             )
 
-        # Customer Requirement
+        # Customer Requirement pro konkretni test series.
 
-        # je podle Rp0.2, Rm, A, Z
+        # Pozadavek se nacita z metody prirazene k aktualni serii.
 
-        # urcen primarne pro tensile.
+        customer_requirement = method.get("customer_requirement")
 
-        if (
-
-            customer_requirement
-
-            and series_key == "tensile"
-
-        ):
+        if customer_requirement:
 
             series_attributes.append(
 
@@ -1678,7 +1662,7 @@ def convert_file(
 
                         True,
 
-                    # TEST POD TEST SERIES
+                    # TEST JE ZARAZEN POD PRISLUSNOU TEST SERIES.
 
                     "treetags": [
 
@@ -1711,6 +1695,8 @@ def convert_file(
                         f"all_tests",
 
                     ],
+
+                    # TEST MA SOUCASNE NADRAZENY LAB ORDER.
 
                     "pid":
 
