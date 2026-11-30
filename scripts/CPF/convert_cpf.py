@@ -62,10 +62,10 @@ for order_name in tqdm(order_names):
         if not data.use_file(file):
             continue
 
-        data.cpf = []
+        data.info = []
         data.extract_file_information(file)
 
-        header = data.cpf[0]["header"]
+        header = data.info[0]["header"]
         order_number = header.get("order_number", [order_name])[0]
 
         language = os.path.splitext(file.name)[0].split("_")[-1].upper()

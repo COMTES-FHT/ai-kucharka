@@ -119,7 +119,7 @@ class DenikyData(Data):
 
     def __init__(self, root: str, order_name: str, logger: logging.Logger) -> None:
         super().__init__(root, order_name, logger)
-        self.deniky: list[dict[str, Any]] = []
+        self.info: list[dict[str, Any]] = []
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return isinstance(file, DenikyExcelFile)
@@ -131,10 +131,4 @@ class DenikyData(Data):
             self.logger.warning("Not a print log", extra={"file": file.name, "type": "not_print_log"})
             return
         data["order"] = self.order_name
-        self.deniky.append(data)
-
-    def results_to_json(self) -> list[dict[str, Any]]:
-        return self.deniky
-
-    def results_from_json(self, results: list[dict[str, Any]]) -> None:
-        self.deniky = results
+        self.info.append(data)

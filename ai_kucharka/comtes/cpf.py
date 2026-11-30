@@ -693,7 +693,7 @@ class CPFData(Data):
         logger: logging.Logger,
     ) -> None:
         super().__init__(root, order_name, logger)
-        self.cpf: list[dict] = []
+        self.info: list[dict] = []
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return isinstance(file, CPFWordFile)
@@ -703,10 +703,4 @@ class CPFData(Data):
         file: ExcelFile | WordFile,
     ) -> None:
         assert isinstance(file, CPFWordFile)
-        self.cpf.append(file.get_cpf_data())
-
-    def results_to_json(self) -> list[dict]:
-        return self.cpf
-
-    def results_from_json(self, results: list[dict]) -> None:
-        self.cpf = results
+        self.info.append(file.get_cpf_data())

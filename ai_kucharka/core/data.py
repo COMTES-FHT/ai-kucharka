@@ -357,6 +357,7 @@ class Data(ABC):
         self.files: list[ExcelFile | WordFile] = []
         self.file_names: list[str] = []
         self.metadata = pd.DataFrame()
+        self.info: Any = None
 
     def __len__(self) -> int:
         return len(self.metadata)
@@ -404,13 +405,11 @@ class Data(ABC):
     def postprocess_information(self) -> None:
         pass
 
-    @abstractmethod
     def results_to_json(self) -> Any:
-        """Convert extracted results to a JSON-serializable object."""
+        return self.info
 
-    @abstractmethod
     def results_from_json(self, results: Any) -> None:
-        """Restore extracted results from the output of results_to_json."""
+        self.info = results
 
     def to_json(self) -> dict[str, Any]:
         return {
