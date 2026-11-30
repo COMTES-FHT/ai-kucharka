@@ -5,6 +5,7 @@ configs/*.local.toml
 /ai_kucharka/comtes/resources/
 /.vscode/
 /data/CPF/
+/data/Deniky/
 
 # Byte-compiled / optimized / DLL files
 __pycache__/
