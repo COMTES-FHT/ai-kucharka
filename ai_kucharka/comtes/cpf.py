@@ -619,7 +619,10 @@ class CPFWordFile(WordFile):
         requirements = {}
         current_series = None
 
-        paragraphs = self.file.element.body.xpath(".//w:p")
+        if self.file is None:
+            return requirements
+
+        paragraphs =self.file.element.body.xpath(".//w:p")
 
         for paragraph in paragraphs:
             text = "".join(node.text or "" for node in paragraph.xpath(".//w:t")).strip()
