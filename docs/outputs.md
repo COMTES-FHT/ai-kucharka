@@ -54,7 +54,7 @@ data = Company123Data.load("results/Company123/ZAK001.json")
 Pro další práci s výsledky ukázkových dat slouží notebook:
 
 ```text
-scripts/Company123_Analysis/analysis.ipynb
+scripts/Company123/analysis.ipynb
 ```
 
 Notebook načte vytvořené `.json` soubory, zobrazí je v přehledné tabulce (jeden řádek pro každou zakázku) a uloží ji do Excelu `results.xlsx`. Lze jej použít jako vzor pro analýzu vlastních dat.
@@ -63,7 +63,7 @@ Pro spuštění notebooku je potřeba nainstalovat Jupyter:
 
 ```bash
 uv pip install jupyter
-jupyter notebook scripts/Company123_Analysis
+jupyter notebook scripts/Company123
 ```
 
 <!-- OBRÁZEK: Screenshot otevřeného analysis.ipynb a zobrazených výsledků -->

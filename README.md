@@ -18,7 +18,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ai-kucharka                        # ukázková data, výsledky v results/Company123
 ```
 
-Výsledky lze zobrazit v tabulce notebookem `scripts/Company123_Analysis/analysis.ipynb`.
+Výsledky lze zobrazit v tabulce notebookem `scripts/Company123/analysis.ipynb`.
 
 ## Dokumentace
 

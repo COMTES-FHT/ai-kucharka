@@ -161,6 +161,23 @@ class File(ABC):
                 result[key] = values[0]
         return result
 
+    def find_labelled_table(self, columns: Mapping[str, Sequence[str]]) -> list[dict[str, Any]]:
+        # Tables whose header row starts with the labels of the first key; columns are mapped to keys by labels
+        # Unknown columns are kept as they are, empty cells become None
+        columns_lower = {key: to_lower(collapse_whitespace(remove_whiteshape(values))) for key, values in columns.items()}
+        blocks = self.find_blocks(next(iter(columns.values())))
+        rows = []
+        for block in blocks:
+            keys = []
+            for label in block.iloc[0]:
+                label = clean_value(label)
+                label_lower = to_lower(collapse_whitespace(remove_whiteshape([str(label)])))[0]
+                key = next((key for key, values in columns_lower.items() if label_lower in values), str(label))
+                keys.append(key)
+            for row in block.iloc[1:].itertuples(index=False):
+                rows.append({key: clean_value(x) for key, x in zip(keys, row)})
+        return rows
+
     def find_rows(self, *args, **kwargs) -> list[pd.DataFrame]:
         dfs = []
         for table in self.tables:
