@@ -62,10 +62,10 @@ for order_name in tqdm(order_names):
         if not data.use_file(file):
             continue
 
-        data.cpf = []
+        data.info = []
         data.extract_file_information(file)
 
-        header = data.cpf[0]["header"]
+        header = data.info[0]["header"]
         order_number = header.get("order_number", [order_name])[0]
 
         language = os.path.splitext(file.name)[0].split("_")[-1].upper()
@@ -73,7 +73,7 @@ for order_name in tqdm(order_names):
         result_name = f"{root_output}/{order_number.replace('/', '_')}_{language}.json"
 
         if overwrite or not os.path.exists(result_name):
-            data.save_json(result_name)
+            data.save(result_name)
 
     data.close_files()
 close_logger()

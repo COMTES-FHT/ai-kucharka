@@ -1,9 +1,9 @@
 from __future__ import annotations
 
+import json
 import logging
 import numbers
 import os
-import pickle
 import re
 import unicodedata
 from abc import ABC, abstractmethod
@@ -341,8 +341,8 @@ class ExcelFile(File):
 class Data(ABC):
     excel_file_cls: ClassVar[type[ExcelFile]]
     word_file_cls: ClassVar[type[WordFile]]
-    # Attributes which are not pickled (open files and logger handlers)
-    _runtime_attributes: ClassVar[tuple[str, ...]] = ("files", "logger")
+    # If False, only results_to_json() is saved, without root, file names and metadata
+    save_envelope: ClassVar[bool] = True
 
     def __init__(
         self,
@@ -357,18 +357,10 @@ class Data(ABC):
         self.files: list[ExcelFile | WordFile] = []
         self.file_names: list[str] = []
         self.metadata = pd.DataFrame()
-
-    def __getstate__(self) -> dict[str, Any]:
-        return {k: v for k, v in self.__dict__.items() if k not in self._runtime_attributes}
+        self.info: Any = None
 
     def __len__(self) -> int:
         return len(self.metadata)
-
-    def __setstate__(self, state: dict[str, Any]) -> None:
-        self.__dict__.update(state)
-        # Initialize runtime-only attributes
-        self.files = []
-        self.logger = _default_logger
 
     def extract_files(self, **kwargs) -> None:
         original_names, converted_names = find_excel_files(self.root, **kwargs)
@@ -413,19 +405,54 @@ class Data(ABC):
     def postprocess_information(self) -> None:
         pass
 
+    def results_to_json(self) -> Any:
+        return self.info
+
+    def results_from_json(self, results: Any) -> None:
+        self.info = results
+
+    def to_json(self) -> dict[str, Any]:
+        return {
+            "data_class": type(self).__name__,
+            "root": self.root,
+            "order_name": self.order_name,
+            "file_names": self.file_names,
+            "metadata": self.metadata.to_dict(orient="list"),
+            "results": self.results_to_json(),
+        }
+
+    @classmethod
+    def from_json(cls: type[TData], obj: dict[str, Any], logger: logging.Logger | None = None) -> TData:
+        if obj["data_class"] != cls.__name__:
+            raise TypeError(f"Loaded object is of type {obj['data_class']}, expected {cls.__name__}")
+        if logger is None:
+            logger = _default_logger
+        data = cls(obj["root"], obj["order_name"], logger)
+        data.file_names = obj["file_names"]
+        data.metadata = pd.DataFrame(obj["metadata"])
+        data.results_from_json(obj["results"])
+        return data
+
     @classmethod
     def load(cls: type[TData], path: str, logger: logging.Logger | None = None) -> TData:
-        with open(path, "rb") as f:
-            obj = pickle.load(f)
-        if not isinstance(obj, cls):
-            raise TypeError("Loaded object is not of type Data")
-        if logger is not None:
-            obj.logger = logger
-        return obj
+        with open(path, encoding="utf-8") as f:
+            obj = json.load(f)
+        if cls.save_envelope:
+            return cls.from_json(obj, logger)
+        if logger is None:
+            logger = _default_logger
+        order_name = os.path.splitext(os.path.basename(path))[0]
+        data = cls("", order_name, logger)
+        data.results_from_json(obj)
+        return data
 
     def save(self, path: str) -> None:
-        with open(path, "wb") as f:
-            pickle.dump(self, f, protocol=pickle.HIGHEST_PROTOCOL)
+        if self.save_envelope:
+            obj = self.to_json()
+        else:
+            obj = self.results_to_json()
+        with open(path, "w", encoding="utf-8") as f:
+            json.dump(obj, f, ensure_ascii=False, indent=2, default=str)
 
     def close_files(self) -> None:
         for file in self.files:

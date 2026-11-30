@@ -684,6 +684,7 @@ class CPFWordFile(WordFile):
 class CPFData(Data):
     excel_file_cls = ExcelFile
     word_file_cls = CPFWordFile
+    save_envelope = False
 
     def __init__(
         self,
@@ -692,19 +693,7 @@ class CPFData(Data):
         logger: logging.Logger,
     ) -> None:
         super().__init__(root, order_name, logger)
-        self.cpf: list[dict] = []
-
-    def save_json(self, path: str) -> None:
-        import json
-
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(
-                self.cpf,
-                f,
-                ensure_ascii=False,
-                indent=2,
-                default=str,
-            )
+        self.info: list[dict] = []
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return isinstance(file, CPFWordFile)
@@ -714,4 +703,4 @@ class CPFData(Data):
         file: ExcelFile | WordFile,
     ) -> None:
         assert isinstance(file, CPFWordFile)
-        self.cpf.append(file.get_cpf_data())
+        self.info.append(file.get_cpf_data())

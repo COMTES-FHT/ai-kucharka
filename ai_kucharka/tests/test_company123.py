@@ -56,9 +56,9 @@ def test_extract_information(order_name: str, tmp_path) -> None:
 
 
 @pytest.mark.parametrize("order_name", sorted(EXPECTED))
-def test_pickle_roundtrip(order_name: str, tmp_path) -> None:
+def test_json_roundtrip(order_name: str, tmp_path) -> None:
     data = extract(order_name, str(tmp_path))
-    path = tmp_path / f"{order_name}.pkl"
+    path = tmp_path / f"{order_name}.json"
     data.save(str(path))
     data.close_files()
 

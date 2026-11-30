@@ -1,17 +1,25 @@
 # AI Kuchařka
 
-[![CI](https://github.com/sadda/ai-kucharka/actions/workflows/ci.yml/badge.svg)](https://github.com/sadda/ai-kucharka/actions/workflows/ci.yml)
+[![CI](https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml/badge.svg)](https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://comtes-fht.github.io/ai-kucharka/)
 
-Python Crawler pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace. Zpracování lze přizpůsobit pro různé společnosti.
+AI Kuchařka je nástroj pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace, které ukládá do souborů `.json`. Zpracování lze přizpůsobit pro různé společnosti.
 
-## 📖 [Dokumentace](https://sadda.github.io/ai-kucharka/)
+## Rychlý start
 
-## Spuštění
+Po instalaci [Git](https://git-scm.com/) a [uv](https://docs.astral.sh/uv/) spusťte:
 
 ```bash
-python convert.py                                      # výchozí konfigurace configs/company123.toml
-python convert.py --config configs/moje.local.toml     # vlastní konfigurace
-python convert.py ZAK001 ZAK002                        # pouze vybrané zakázky
+git clone https://github.com/COMTES-FHT/ai-kucharka
+cd ai-kucharka
+uv venv --python 3.12
+uv pip install -e .
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+ai-kucharka                        # ukázková data, výsledky v results/Company123
 ```
 
-Na Windows lze stejné argumenty předat skriptu `.\convert.ps1`. Vlastní konfiguraci vytvořte zkopírováním `configs/company123.toml` do `configs/<název>.local.toml`; tyto soubory git ignoruje.
+Výsledky lze zobrazit v tabulce notebookem `scripts/Company123_Analysis/analysis.ipynb`.
+
+## Dokumentace
+
+[Dokumentace](https://comtes-fht.github.io/ai-kucharka/) popisuje instalaci, ukázkový příklad, konfiguraci, spuštění na vlastních datech, formát výstupů a vytvoření nové implementace.

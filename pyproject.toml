@@ -45,9 +45,12 @@ docs = [
     "mkdocs-material>=9.0",
 ]
 
+[project.scripts]
+ai-kucharka = "ai_kucharka.convert:main"
+
 [project.urls]
-"Homepage" = "https://github.com/sadda/ai-kucharka"
-"Documentation" = "https://sadda.github.io/ai-kucharka/"
+"Homepage" = "https://github.com/COMTES-FHT/ai-kucharka"
+"Documentation" = "https://comtes-fht.github.io/ai-kucharka/"
 
 [tool.setuptools.packages.find]
 include = ["ai_kucharka*"]

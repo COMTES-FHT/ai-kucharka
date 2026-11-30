@@ -2,6 +2,8 @@ from __future__ import annotations
 
 import logging
 import os
+from dataclasses import asdict
+from typing import Any
 
 import numpy as np
 import pandas as pd
@@ -174,6 +176,32 @@ class ComtesData(Data):
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return not isinstance(file, ComtesExcelFile) or file.is_paper()
+
+    def results_to_json(self) -> dict[str, Any]:
+        values_tests = self.values_tests
+        values_tests = values_tests.loc[:, values_tests.columns.notna()]
+        values_tests = values_tests.astype(object).where(values_tests.notna(), None)
+        if "Specimen" in values_tests.columns:
+            values_tests["Specimen"] = values_tests["Specimen"].apply(lambda x: asdict(x) if isinstance(x, InfoStr) else x)
+        return {
+            "tests": [list(test) for test in self.tests],
+            "material": [asdict(x) for x in self.material],
+            "order": [asdict(x) for x in self.order],
+            "customer": [asdict(x) for x in self.customer],
+            "composition": [asdict(x) for x in self.composition],
+            "values_tests": values_tests.to_dict(orient="split", index=False),
+        }
+
+    def results_from_json(self, results: dict[str, Any]) -> None:
+        self.tests = [tuple(test) for test in results["tests"]]
+        self.material = [InfoStr(**x) for x in results["material"]]
+        self.order = [InfoStr(**x) for x in results["order"]]
+        self.customer = [InfoStr(**x) for x in results["customer"]]
+        self.composition = [InfoComposition([tuple(y) for y in x["value"]], x["source"]) for x in results["composition"]]
+        values_tests = results["values_tests"]
+        self.values_tests = pd.DataFrame(values_tests["data"], columns=values_tests["columns"])
+        if "Specimen" in self.values_tests.columns:
+            self.values_tests["Specimen"] = self.values_tests["Specimen"].apply(lambda x: InfoStr(**x) if isinstance(x, dict) else x)
 
     def postprocess_information(self) -> None:
         self.tests = [self._get_info_from_paper(file) for file in self.files]

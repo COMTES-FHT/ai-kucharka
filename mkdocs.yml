@@ -1,5 +1,5 @@
 site_name: AI Kuchařka
-repo_url: https://github.com/sadda/ai-kucharka
+repo_url: https://github.com/COMTES-FHT/ai-kucharka
 repo_name: ai-kucharka
 
 theme:
@@ -7,11 +7,25 @@ theme:
   features:
     - navigation.sections
     - content.code.copy
+    - content.tabs.link
 
 markdown_extensions:
+  - attr_list
   - admonition
   - pymdownx.details
   - pymdownx.superfences
+  - pymdownx.tabbed:
+      alternate_style: true
 
 nav:
-  - Documentation: index.md
+  - Úvod: index.md
+  - Instalace: installation.md
+  - Rychlý start: quickstart.md
+  - Vlastní data:
+    - Konfigurace a vstupní data: configuration.md
+    - Spuštění crawleru: running.md
+    - Výstupy: outputs.md
+  - Další:
+    - COMTES: comtes.md
+    - Nová implementace: development.md
+    - Řešení problémů: troubleshooting.md
