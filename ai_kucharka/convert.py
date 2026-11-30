@@ -55,21 +55,25 @@ def main() -> None:
     os.makedirs(root_output, exist_ok=True)
     order_names = args.orders if args.orders else sorted(os.listdir(root_input))
 
-    for order_name in tqdm(order_names):
-        print(order_name)
-        if order_name in orders_skip:
-            continue
-        root = f"{root_input}/{order_name}"
-        result_name = f"{root_output}/{order_name}.json"
-        if os.path.exists(result_name) and not overwrite:
-            data = DataClass.load(result_name, logger)
-        else:
-            data = DataClass(root, order_name, logger)
-            data.extract_files(output_dir=auxiliary_folder, office=office)
-            data.extract_information()
-            data.save(result_name)
-        data.close_files()
-    close_logger()
+    try:
+        for order_name in tqdm(order_names):
+            print(order_name)
+            if order_name in orders_skip:
+                continue
+            root = f"{root_input}/{order_name}"
+            result_name = f"{root_output}/{order_name}.json"
+            if os.path.exists(result_name) and not overwrite:
+                data = DataClass.load(result_name, logger)
+            else:
+                data = DataClass(root, order_name, logger)
+                data.extract_files(output_dir=auxiliary_folder, office=office)
+                data.extract_information()
+                data.save(result_name)
+            data.close_files()
+    finally:
+        if office is not None:
+            office.close()
+        close_logger()
 
 
 if __name__ == "__main__":

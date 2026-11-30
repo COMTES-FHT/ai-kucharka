@@ -76,4 +76,7 @@ for order_name in tqdm(order_names):
             data.save(result_name)
 
     data.close_files()
+
+if office is not None:
+    office.close()
 close_logger()
