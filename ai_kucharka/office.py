@@ -103,7 +103,7 @@ def convert_office_file(
     # Convert the file
     system = platform.system()
     if system in ["Linux", "Darwin"]:
-        subprocess.call(["soffice", "--headless", "--convert-to", ext + "x", "--outdir", output_dir, input_path])
+        subprocess.call(["soffice", "--headless", "--convert-to", ext[1:] + "x", "--outdir", output_dir, input_path])
         expected_output = os.path.join(output_dir, f"{name}{ext}x")
         if os.path.exists(expected_output):
             shutil.move(expected_output, output_path)
