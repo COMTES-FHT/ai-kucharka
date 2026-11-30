@@ -4,6 +4,7 @@ import os
 import platform
 import shutil
 import subprocess
+from typing import Any
 
 import psutil
 
@@ -12,29 +13,50 @@ if platform.system() == "Windows":
 
 
 class MSOffice:
+    """Converts old .doc and .xls files with MS Office on Windows.
+
+    Word and Excel are started only when the first file of the given type is converted.
+    """
+
     def __init__(self, logger: logging.Logger) -> None:
-        os.environ["EXCEL_DISABLE_APPADDINS"] = "1"
-
         self.logger = logger
+        self._word = None
+        self._excel = None
 
-        self.word = win32.Dispatch("Word.Application")
-        self.word.Visible = False
-        self.word.DisplayAlerts = False
-        self.excel = win32.Dispatch("Excel.Application")
-        self.excel.Visible = False
-        self.excel.DisplayAlerts = False
+    @property
+    def word(self) -> Any:
+        if self._word is None:
+            self.kill_all(("WINWORD.EXE",))
+            self._word = win32.Dispatch("Word.Application")
+            self._word.Visible = False
+            self._word.DisplayAlerts = False
+        return self._word
 
-        # Disconnect Excel macros
-        self.excel.AutomationSecurity = 3
-        try:
-            for addin in self.excel.COMAddIns:
-                addin.Connect = False
-        except Exception:
-            pass
+    @property
+    def excel(self) -> Any:
+        if self._excel is None:
+            self.kill_all(("EXCEL.EXE",))
+            os.environ["EXCEL_DISABLE_APPADDINS"] = "1"
+            self._excel = win32.Dispatch("Excel.Application")
+            self._excel.Visible = False
+            self._excel.DisplayAlerts = False
+
+            # Disconnect Excel macros
+            self._excel.AutomationSecurity = 3
+            try:
+                for addin in self._excel.COMAddIns:
+                    addin.Connect = False
+            except Exception:
+                pass
+        return self._excel
 
     def close(self) -> None:
-        self.word.Quit()
-        self.excel.Quit()
+        if self._word is not None:
+            self._word.Quit()
+            self._word = None
+        if self._excel is not None:
+            self._excel.Quit()
+            self._excel = None
 
     def convert_file(self, input_path: str, output_path: str) -> None:
         input_path = os.path.abspath(input_path)
@@ -62,9 +84,9 @@ class MSOffice:
                     pass
 
     @classmethod
-    def kill_all(cls) -> None:
+    def kill_all(cls, names: tuple[str, ...] = ("EXCEL.EXE", "WINWORD.EXE")) -> None:
         for proc in psutil.process_iter(["name"]):
-            if proc.info["name"] in ("EXCEL.EXE", "WINWORD.EXE"):
+            if proc.info["name"] in names:
                 try:
                     proc.kill()
                 except psutil.NoSuchProcess:

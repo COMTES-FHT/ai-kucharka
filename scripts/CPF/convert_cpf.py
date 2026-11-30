@@ -41,7 +41,6 @@ filter_warnings()
 logger = get_logger()
 office = None
 if platform.system() == "Windows":
-    MSOffice.kill_all()
     office = MSOffice(logger)
 
 os.makedirs(root_output, exist_ok=True)
