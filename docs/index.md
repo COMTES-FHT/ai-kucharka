@@ -352,7 +352,7 @@ Soubory lze následně využít například:
 - pro kontrolu výsledků crawleru,
 - pro další zpracování v Pythonu,
 - pro analýzu dat,
-- jako vstup pro notebooky uložené ve složce `notebooks`,
+- jako vstup pro skripty a notebooky ve složce `scripts`,
 - pro další části projektu.
 
 ### Složka `results`
