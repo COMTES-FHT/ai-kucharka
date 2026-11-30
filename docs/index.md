@@ -274,7 +274,7 @@ results/
 Pro další práci s výsledky slouží notebook:
 
 ```text
-notebooks/analysis.ipynb
+scripts/COMTES_Analysis/analysis.ipynb
 ```
 
 `analysis.ipynb` načítá vytvořené `.pkl` soubory a umožňuje získaná data dále zpracovat, kontrolovat, analyzovat a zobrazit v přehlednější podobě.
