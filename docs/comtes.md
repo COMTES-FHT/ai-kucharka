@@ -5,7 +5,7 @@ Implementace pro COMTES pracují s interními daty, která nejsou součástí re
 | Implementace | Třída | Spuštění |
 |--------------|-------|----------|
 | Zakázky | `ai_kucharka.comtes.ComtesData` | `ai-kucharka --config configs/comtes.local.toml` |
-| CPF protokoly | `ai_kucharka.comtes.CPFData` | `python -m scripts.CPF.convert_cpf` (konfigurace `configs/cpf.local.toml`) |
+| CPF protokoly | `ai_kucharka.cpf.CPFData` | `python -m scripts.CPF.convert_cpf` (konfigurace `configs/cpf.local.toml`) |
 | Deníky | `ai_kucharka.comtes.DenikyData` | `python -m scripts.COMTES_Deniky.convert_deniky` |
 
 Skripty ve složce `scripts` se spouští z kořenové složky projektu.

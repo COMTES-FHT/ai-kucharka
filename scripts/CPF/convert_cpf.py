@@ -9,7 +9,7 @@ from typing import Any, cast
 from tqdm import tqdm
 
 from ai_kucharka import MSOffice, close_logger, filter_warnings, get_logger
-from ai_kucharka.comtes.cpf import CPFData
+from ai_kucharka.cpf import CPFData
 
 DEFAULT_CONFIG = "configs/cpf.local.toml"
 
