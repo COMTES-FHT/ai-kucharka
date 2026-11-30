@@ -15,7 +15,7 @@ cd ai-kucharka
 uv venv --python 3.12
 uv pip install -e .
 source .venv/bin/activate          # Windows: .venv\Scripts\activate
-python convert.py                  # ukázková data, výsledky v results/Company123
+ai-kucharka                        # ukázková data, výsledky v results/Company123
 ```
 
 ## Dokumentace

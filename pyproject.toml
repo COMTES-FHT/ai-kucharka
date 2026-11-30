@@ -45,6 +45,9 @@ docs = [
     "mkdocs-material>=9.0",
 ]
 
+[project.scripts]
+ai-kucharka = "ai_kucharka.convert:main"
+
 [project.urls]
 "Homepage" = "https://github.com/sadda/ai-kucharka"
 "Documentation" = "https://sadda.github.io/ai-kucharka/"
