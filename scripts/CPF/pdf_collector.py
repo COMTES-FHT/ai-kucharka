@@ -1,19 +1,14 @@
-from pathlib import Path
 import re
 import shutil
-
+from pathlib import Path
 
 # ============================================================
 # NASTAVENI CEST
 # ============================================================
 
-SOURCE_DIR = Path(
-    r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\CPF\2024"
-)
+SOURCE_DIR = Path(r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\CPF\2024")
 
-OUTPUT_DIR = Path(
-    r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\Python crawler\Projekt\Test\pdfk ze složek\2024"
-)
+OUTPUT_DIR = Path(r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\Python crawler\Projekt\Test\pdfk ze složek\2024")
 
 
 # ============================================================
@@ -47,6 +42,7 @@ PDF_PATTERN = re.compile(
 # MAIN
 # ============================================================
 
+
 def main():
 
     print()
@@ -63,7 +59,6 @@ def main():
     # --------------------------------------------------------
 
     if not SOURCE_DIR.exists():
-
         print("CHYBA: Zdrojová složka neexistuje:")
         print(SOURCE_DIR)
 
@@ -82,57 +77,29 @@ def main():
     # Hledání PDF ve všech podsložkách
     # --------------------------------------------------------
 
-    all_pdf_files = sorted(
-        SOURCE_DIR.rglob("*.pdf")
-    )
+    all_pdf_files = sorted(SOURCE_DIR.rglob("*.pdf"))
 
-    pdf_files = [
-        pdf
-        for pdf in all_pdf_files
-        if PDF_PATTERN.match(pdf.name)
-    ]
+    pdf_files = [pdf for pdf in all_pdf_files if PDF_PATTERN.match(pdf.name)]
 
-    ignored_files = [
-        pdf
-        for pdf in all_pdf_files
-        if not PDF_PATTERN.match(pdf.name)
-    ]
+    ignored_files = [pdf for pdf in all_pdf_files if not PDF_PATTERN.match(pdf.name)]
 
     # --------------------------------------------------------
     # Statistiky před kopírováním
     # --------------------------------------------------------
 
-    apr_files = [
-        pdf
-        for pdf in pdf_files
-        if pdf.name.upper().startswith("APR")
-    ]
+    apr_files = [pdf for pdf in pdf_files if pdf.name.upper().startswith("APR")]
 
-    prot_files = [
-        pdf
-        for pdf in pdf_files
-        if pdf.name.upper().startswith("PROT")
-    ]
+    prot_files = [pdf for pdf in pdf_files if pdf.name.upper().startswith("PROT")]
 
-    print(
-        f"Celkem nalezeno PDF : {len(all_pdf_files)}"
-    )
+    print(f"Celkem nalezeno PDF : {len(all_pdf_files)}")
 
-    print(
-        f"APR protokoly       : {len(apr_files)}"
-    )
+    print(f"APR protokoly       : {len(apr_files)}")
 
-    print(
-        f"PROT protokoly      : {len(prot_files)}"
-    )
+    print(f"PROT protokoly      : {len(prot_files)}")
 
-    print(
-        f"Vybrano celkem      : {len(pdf_files)}"
-    )
+    print(f"Vybrano celkem      : {len(pdf_files)}")
 
-    print(
-        f"Ignorovano          : {len(ignored_files)}"
-    )
+    print(f"Ignorovano          : {len(ignored_files)}")
 
     print()
 
@@ -145,31 +112,18 @@ def main():
     conflicts = 0
 
     for pdf in pdf_files:
-
-        destination = (
-            OUTPUT_DIR
-            /
-            pdf.name
-        )
+        destination = OUTPUT_DIR / pdf.name
 
         # ----------------------------------------------------
         # Soubor už ve výstupu existuje
         # ----------------------------------------------------
 
         if destination.exists():
-
             # Stejný název + stejná velikost.
             # Považujeme za stejný soubor.
 
-            if (
-                destination.stat().st_size
-                ==
-                pdf.stat().st_size
-            ):
-
-                print(
-                    f"SKIP      {pdf.name}"
-                )
+            if destination.stat().st_size == pdf.stat().st_size:
+                print(f"SKIP      {pdf.name}")
 
                 skipped += 1
 
@@ -182,17 +136,11 @@ def main():
             # původní soubor ve výstupu NEPŘEPÍŠEME.
             # ------------------------------------------------
 
-            print(
-                f"KONFLIKT   {pdf.name}"
-            )
+            print(f"KONFLIKT   {pdf.name}")
 
-            print(
-                f"           Zdroj: {pdf}"
-            )
+            print(f"           Zdroj: {pdf}")
 
-            print(
-                f"           Cil  : {destination}"
-            )
+            print(f"           Cil  : {destination}")
 
             conflicts += 1
 
@@ -207,9 +155,7 @@ def main():
             destination,
         )
 
-        print(
-            f"OK        {pdf.name}"
-        )
+        print(f"OK        {pdf.name}")
 
         copied += 1
 
@@ -222,33 +168,19 @@ def main():
     print(" HOTOVO")
     print("=" * 70)
 
-    print(
-        f"APR protokoly  : {len(apr_files)}"
-    )
+    print(f"APR protokoly  : {len(apr_files)}")
 
-    print(
-        f"PROT protokoly : {len(prot_files)}"
-    )
+    print(f"PROT protokoly : {len(prot_files)}")
 
-    print(
-        f"Celkem vybrano : {len(pdf_files)}"
-    )
+    print(f"Celkem vybrano : {len(pdf_files)}")
 
-    print(
-        f"Zkopirovano    : {copied}"
-    )
+    print(f"Zkopirovano    : {copied}")
 
-    print(
-        f"Preskoceno     : {skipped}"
-    )
+    print(f"Preskoceno     : {skipped}")
 
-    print(
-        f"Konflikty      : {conflicts}"
-    )
+    print(f"Konflikty      : {conflicts}")
 
-    print(
-        f"Ignorovano     : {len(ignored_files)}"
-    )
+    print(f"Ignorovano     : {len(ignored_files)}")
 
     print()
     print("PDF jsou zde:")
@@ -259,32 +191,19 @@ def main():
     # ========================================================
 
     if conflicts:
-
         print()
-        print(
-            "POZOR: některé soubory měly stejný název, "
-            "ale jinou velikost."
-        )
+        print("POZOR: některé soubory měly stejný název, ale jinou velikost.")
 
-        print(
-            "Tyto soubory nebyly přepsány."
-        )
+        print("Tyto soubory nebyly přepsány.")
 
     if ignored_files:
-
         print()
         print("-" * 70)
-        print(
-            "IGNOROVANE PDF "
-            "(nezačínají APR ani PROT):"
-        )
+        print("IGNOROVANE PDF (nezačínají APR ani PROT):")
         print("-" * 70)
 
         for pdf in ignored_files:
-
-            print(
-                f"  IGNORE  {pdf.name}"
-            )
+            print(f"  IGNORE  {pdf.name}")
 
 
 if __name__ == "__main__":

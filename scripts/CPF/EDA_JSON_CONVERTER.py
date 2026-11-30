@@ -10,17 +10,11 @@ from typing import Any
 # NASTAVENI CEST
 # ============================================================
 
-INPUT_DIR = Path(
-    "C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/Input_JSONs/2026"
-)
+INPUT_DIR = Path("C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/Input_JSONs/2026")
 
-PDF_DIR = Path(
-    "C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/pdfk ze slozek"
-)
+PDF_DIR = Path("C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/pdfk ze slozek")
 
-OUTPUT_DIR = Path(
-    "C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/Output_EDA_JSONs/2026"
-)
+OUTPUT_DIR = Path("C:/Users/pmencl/OneDrive - COMTES FHT a.s/Plocha/Python crawler/Projekt/Test/Output_EDA_JSONs/2026")
 
 # ============================================================
 # EDA FOLDERY PODLE ROKU
@@ -113,6 +107,7 @@ TEST_FIELDS = {
 # POMOCNE FUNKCE
 # ============================================================
 
+
 def first(value: Any, default: Any = "") -> Any:
     if isinstance(value, list):
         return value[0] if value else default
@@ -178,9 +173,11 @@ def get_value(
 
     return False, None
 
+
 # ============================================================
 # REPORT NUMBER A PDF
 # ============================================================
+
 
 def get_report_numbers(header: dict[str, Any]) -> list[str]:
     """Nacte cisla protokolu zacinajici APR nebo PROT."""
@@ -202,13 +199,7 @@ def get_report_numbers(header: dict[str, Any]) -> list[str]:
             # Zachova netypickou hodnotu, aby se neztratila v reportu.
             result.append(text.strip())
 
-    return list(
-        dict.fromkeys(
-            item.upper()
-            for item in result
-            if item
-        )
-    )
+    return list(dict.fromkeys(item.upper() for item in result if item))
 
 
 def get_pdf_names(
@@ -225,38 +216,18 @@ def get_pdf_names(
     se doplni podle skutecne nalezenych souboru v PDF_DIR.
     """
 
-    expected_pdf_names = [
-        f"{report_number}_CPF_{language}.pdf"
-        for language in PDF_LANGUAGES
-    ]
+    expected_pdf_names = [f"{report_number}_CPF_{language}.pdf" for language in PDF_LANGUAGES]
 
     discovered_pdf_names = []
 
     if PDF_DIR.exists():
-        discovered_pdf_names = sorted(
-            {
-                pdf.name
-                for pdf in PDF_DIR.rglob("*.pdf")
-                if pdf.name.upper().startswith(report_number.upper())
-            }
-        )
+        discovered_pdf_names = sorted({pdf.name for pdf in PDF_DIR.rglob("*.pdf") if pdf.name.upper().startswith(report_number.upper())})
 
-    all_pdf_names = list(
-        dict.fromkeys(
-            expected_pdf_names + discovered_pdf_names
-        )
-    )
+    all_pdf_names = list(dict.fromkeys(expected_pdf_names + discovered_pdf_names))
 
-    discovered_upper = {
-        pdf_name.upper()
-        for pdf_name in discovered_pdf_names
-    }
+    discovered_upper = {pdf_name.upper() for pdf_name in discovered_pdf_names}
 
-    missing_expected_pdf_names = [
-        pdf_name
-        for pdf_name in expected_pdf_names
-        if pdf_name.upper() not in discovered_upper
-    ]
+    missing_expected_pdf_names = [pdf_name for pdf_name in expected_pdf_names if pdf_name.upper() not in discovered_upper]
 
     return (
         all_pdf_names,
@@ -264,9 +235,11 @@ def get_pdf_names(
         missing_expected_pdf_names,
     )
 
+
 # ============================================================
 # LINKTABLE
 # ============================================================
+
 
 def create_linktable(
     itemid,
@@ -295,9 +268,11 @@ def create_linktable(
 
     return obj
 
+
 # ============================================================
 # METODA PRO TEST SERIES
 # ============================================================
+
 
 def method_for_series(methods, series_key):
     for method in methods:
@@ -306,9 +281,11 @@ def method_for_series(methods, series_key):
 
     return {}
 
+
 # ============================================================
 # TEST CODE / HEAT NUMBER
 # ============================================================
+
 
 def add_test_code_heat_attributes(order_attributes, header):
     pairs = header.get("test_code_heat_number")
@@ -316,22 +293,11 @@ def add_test_code_heat_attributes(order_attributes, header):
     if not isinstance(pairs, list) or not pairs:
         return
 
-    test_codes = [
-        str(item.get("test_code", "")).strip()
-        for item in pairs
-        if item.get("test_code")
-    ]
+    test_codes = [str(item.get("test_code", "")).strip() for item in pairs if item.get("test_code")]
 
-    heat_numbers = [
-        str(item.get("heat_number", "")).strip()
-        for item in pairs
-        if item.get("heat_number")
-    ]
+    heat_numbers = [str(item.get("heat_number", "")).strip() for item in pairs if item.get("heat_number")]
 
-    if test_codes and not any(
-        item["property"] == "Test code"
-        for item in order_attributes
-    ):
+    if test_codes and not any(item["property"] == "Test code" for item in order_attributes):
         order_attributes.append(
             attr(
                 "Test code",
@@ -340,10 +306,7 @@ def add_test_code_heat_attributes(order_attributes, header):
             )
         )
 
-    if heat_numbers and not any(
-        item["property"] == "Heat number"
-        for item in order_attributes
-    ):
+    if heat_numbers and not any(item["property"] == "Heat number" for item in order_attributes):
         order_attributes.append(
             attr(
                 "Heat number",
@@ -352,22 +315,20 @@ def add_test_code_heat_attributes(order_attributes, header):
             )
         )
 
+
 # ============================================================
 # PREVOD JEDNOHO JSONU
 # ============================================================
+
 
 def convert_file(
     source_path: Path,
     output_path: Path,
 ):
-    raw = json.loads(
-        source_path.read_text(encoding="utf-8-sig")
-    )
+    raw = json.loads(source_path.read_text(encoding="utf-8-sig"))
 
     if not isinstance(raw, list) or len(raw) != 1:
-        raise ValueError(
-            "Očekávám univerzální JSON jako list s jedním záznamem."
-        )
+        raise ValueError("Očekávám univerzální JSON jako list s jedním záznamem.")
 
     record = raw[0]
     header = record.get("header", {})
@@ -378,9 +339,7 @@ def convert_file(
     # LAB ORDER
     # ========================================================
 
-    order_number = str(
-        first(header.get("order_number"))
-    ).strip()
+    order_number = str(first(header.get("order_number"))).strip()
 
     if not order_number:
         raise ValueError("Chybí order_number.")
@@ -388,18 +347,13 @@ def convert_file(
     report_numbers = get_report_numbers(header)
 
     if not report_numbers:
-        raise ValueError(
-            f"{order_number}: chybí report_number APR/PROT."
-        )
+        raise ValueError(f"{order_number}: chybí report_number APR/PROT.")
 
     year = detect_year(order_number)
     folder_id = CPF_YEAR_FOLDER_IDS.get(year)
 
     if not folder_id:
-        raise ValueError(
-            f"Pro rok {year} není definované EDA folder itemid. "
-            f"Doplň rok {year} do CPF_YEAR_FOLDER_IDS."
-        )
+        raise ValueError(f"Pro rok {year} není definované EDA folder itemid. Doplň rok {year} do CPF_YEAR_FOLDER_IDS.")
 
     order_safe = safe(order_number)
     prefix = f"cpf:{order_safe}"
@@ -497,9 +451,7 @@ def convert_file(
         ) = get_pdf_names(report_number)
 
         discovered_pdfs.extend(report_discovered_pdfs)
-        missing_expected_pdfs.extend(
-            report_missing_expected_pdfs
-        )
+        missing_expected_pdfs.extend(report_missing_expected_pdfs)
 
         for pdf_name in pdf_names:
             if pdf_name in planned_pdf_links:
@@ -507,9 +459,7 @@ def convert_file(
 
             planned_pdf_links.append(pdf_name)
 
-            pdf_linktable_id = stable_id(
-                f"{prefix}:pdf:{pdf_name}"
-            )
+            pdf_linktable_id = stable_id(f"{prefix}:pdf:{pdf_name}")
 
             children.append(pdf_linktable_id)
 
@@ -524,9 +474,7 @@ def convert_file(
             )
 
     discovered_pdfs = list(dict.fromkeys(discovered_pdfs))
-    missing_expected_pdfs = list(
-        dict.fromkeys(missing_expected_pdfs)
-    )
+    missing_expected_pdfs = list(dict.fromkeys(missing_expected_pdfs))
 
     # ========================================================
     # TEST SERIES + TESTY
@@ -541,21 +489,13 @@ def convert_file(
         if not rows:
             continue
 
-        series_id = stable_id(
-            f"{prefix}:{series_key}:series"
-        )
+        series_id = stable_id(f"{prefix}:{series_key}:series")
 
-        tests_table_id = stable_id(
-            f"{prefix}:{series_key}:tests-table"
-        )
+        tests_table_id = stable_id(f"{prefix}:{series_key}:tests-table")
 
-        test_link = (
-            f"dfe:{order_safe}:{series_key}:tests"
-        )
+        test_link = f"dfe:{order_safe}:{series_key}:tests"
 
-        series_name = (
-            f"{order_number} - {series_label}"
-        )
+        series_name = f"{order_number} - {series_label}"
 
         method = method_for_series(
             methods,
@@ -591,9 +531,7 @@ def convert_file(
                 )
             )
 
-        customer_requirement = method.get(
-            "customer_requirement"
-        )
+        customer_requirement = method.get("customer_requirement")
 
         if customer_requirement:
             series_attributes.append(
@@ -614,9 +552,7 @@ def convert_file(
                 "viewtags": ["_generic"],
                 "name": series_name,
                 "attributes": series_attributes,
-                "link_id": [
-                    f"dfe:{order_safe}:test_series"
-                ],
+                "link_id": [f"dfe:{order_safe}:test_series"],
                 "pid": order_id,
                 "linkval": [test_link],
                 "children": [tests_table_id],
@@ -648,9 +584,7 @@ def convert_file(
                 )
             )
 
-            test_id = stable_id(
-                f"{prefix}:{series_key}:test:{specimen}"
-            )
+            test_id = stable_id(f"{prefix}:{series_key}:test:{specimen}")
 
             test_attributes = [
                 attr("Name", specimen),
@@ -751,9 +685,11 @@ def convert_file(
         "number_of_eda_objects": len(objects),
     }
 
+
 # ============================================================
 # MAIN
 # ============================================================
+
 
 def main():
     """Spustí hromadný převod CPF JSON souborů do EDA JSON."""
@@ -772,32 +708,17 @@ def main():
     print(f"Output     : {OUTPUT_DIR}")
     print()
 
-    print(
-        f"INPUT_DIR exists: "
-        f"{'ANO' if INPUT_DIR.exists() else 'NE'}"
-    )
+    print(f"INPUT_DIR exists: {'ANO' if INPUT_DIR.exists() else 'NE'}")
 
-    print(
-        f"PDF_DIR exists  : "
-        f"{'ANO' if PDF_DIR.exists() else 'NE'}"
-    )
+    print(f"PDF_DIR exists  : {'ANO' if PDF_DIR.exists() else 'NE'}")
 
     if not INPUT_DIR.exists():
-        print(
-            f"CHYBA: Vstupní složka JSON neexistuje: "
-            f"{INPUT_DIR}"
-        )
+        print(f"CHYBA: Vstupní složka JSON neexistuje: {INPUT_DIR}")
         return
 
-    source_files = sorted(
-        INPUT_DIR.rglob("*.json")
-    )
+    source_files = sorted(INPUT_DIR.rglob("*.json"))
 
-    pdf_files = (
-        sorted(PDF_DIR.rglob("*.pdf"))
-        if PDF_DIR.exists()
-        else []
-    )
+    pdf_files = sorted(PDF_DIR.rglob("*.pdf")) if PDF_DIR.exists() else []
 
     print(f"\nNalezeno JSON souborů: {len(source_files)}")
     for path in source_files:
@@ -808,10 +729,7 @@ def main():
         print(f"  PDF : {path}")
 
     if not source_files:
-        print(
-            "\nCHYBA: Nebyly nalezeny žádné JSON soubory. "
-            "Konverze nebyla spuštěna."
-        )
+        print("\nCHYBA: Nebyly nalezeny žádné JSON soubory. Konverze nebyla spuštěna.")
 
         report_path = OUTPUT_DIR / "conversion_report.json"
         report = {
@@ -849,10 +767,7 @@ def main():
 
     for source_path in source_files:
         try:
-            output_path = (
-                OUTPUT_DIR /
-                f"{source_path.stem}_EDA.json"
-            )
+            output_path = OUTPUT_DIR / f"{source_path.stem}_EDA.json"
 
             result = convert_file(
                 source_path,
@@ -862,14 +777,8 @@ def main():
             results.append(result)
 
             print(f"OK  {result['order']}")
-            print(
-                "    Reports: "
-                + (", ".join(result["reports"]) or "NONE")
-            )
-            print(
-                "    Series : "
-                + (", ".join(result["series"]) or "NONE")
-            )
+            print("    Reports: " + (", ".join(result["reports"]) or "NONE"))
+            print("    Series : " + (", ".join(result["series"]) or "NONE"))
             print(f"    Tests  : {result['tests']}")
 
             print("    Planned PDF links:")

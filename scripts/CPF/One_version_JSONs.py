@@ -1,19 +1,14 @@
-from pathlib import Path
 import re
 import shutil
-
+from pathlib import Path
 
 # ============================================================
 # NASTAVENI CEST
 # ============================================================
 
-INPUT_DIR = Path(
-    r"C:\Users\pmencl\Repository\ai-kucharka\results\cpf"
-)
+INPUT_DIR = Path(r"C:\Users\pmencl\Repository\ai-kucharka\results\cpf")
 
-OUTPUT_DIR = Path(
-    r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\Python crawler\Projekt\Test\Input_JSONs\2026"
-)
+OUTPUT_DIR = Path(r"C:\Users\pmencl\OneDrive - COMTES FHT a.s\Plocha\Python crawler\Projekt\Test\Input_JSONs\2026")
 
 
 # ============================================================
@@ -50,6 +45,7 @@ FILE_PATTERN = re.compile(
 # MAIN
 # ============================================================
 
+
 def main():
 
     print()
@@ -66,7 +62,6 @@ def main():
     # --------------------------------------------------------
 
     if not INPUT_DIR.exists():
-
         print("CHYBA: Vstupni slozka neexistuje:")
         print(INPUT_DIR)
 
@@ -81,40 +76,25 @@ def main():
     # Nacteni JSON souboru
     # --------------------------------------------------------
 
-    json_files = sorted(
-        INPUT_DIR.rglob("*.json")
-    )
+    json_files = sorted(INPUT_DIR.rglob("*.json"))
 
     orders = {}
 
     ignored = []
 
     for json_file in json_files:
-
-        match = FILE_PATTERN.match(
-            json_file.name
-        )
+        match = FILE_PATTERN.match(json_file.name)
 
         if not match:
-
-            ignored.append(
-                json_file
-            )
+            ignored.append(json_file)
 
             continue
 
-        order = match.group(
-            "order"
-        )
+        order = match.group("order")
 
-        language = match.group(
-            "language"
-        ).upper()
+        language = match.group("language").upper()
 
-        orders.setdefault(
-            order,
-            []
-        ).append(
+        orders.setdefault(order, []).append(
             {
                 "path": json_file,
                 "language": language,
@@ -127,32 +107,16 @@ def main():
 
     selected = []
 
-    for order, variants in sorted(
-        orders.items()
-    ):
-
-        variants.sort(
-            key=lambda item: LANGUAGE_PRIORITY[
-                item["language"]
-            ]
-        )
+    for order, variants in sorted(orders.items()):
+        variants.sort(key=lambda item: LANGUAGE_PRIORITY[item["language"]])
 
         selected_variant = variants[0]
 
-        selected.append(
-            selected_variant
-        )
+        selected.append(selected_variant)
 
-        available = ", ".join(
-            item["language"]
-            for item in variants
-        )
+        available = ", ".join(item["language"] for item in variants)
 
-        print(
-            f"{order}"
-            f" | dostupne: {available}"
-            f" | vybrano: {selected_variant['language']}"
-        )
+        print(f"{order} | dostupne: {available} | vybrano: {selected_variant['language']}")
 
     # --------------------------------------------------------
     # Kopirovani
@@ -168,28 +132,17 @@ def main():
     overwritten = 0
 
     for item in selected:
-
         source = item["path"]
 
-        destination = (
-            OUTPUT_DIR
-            /
-            source.name
-        )
+        destination = OUTPUT_DIR / source.name
 
         if destination.exists():
-
-            print(
-                f"REPLACE  {source.name}"
-            )
+            print(f"REPLACE  {source.name}")
 
             overwritten += 1
 
         else:
-
-            print(
-                f"OK       {source.name}"
-            )
+            print(f"OK       {source.name}")
 
         shutil.copy2(
             source,
@@ -207,58 +160,36 @@ def main():
     print("HOTOVO")
     print("=" * 70)
 
-    print(
-        f"Nalezeno JSONu       : {len(json_files)}"
-    )
+    print(f"Nalezeno JSONu       : {len(json_files)}")
 
-    print(
-        f"Unikatnich zakazek   : {len(orders)}"
-    )
+    print(f"Unikatnich zakazek   : {len(orders)}")
 
-    print(
-        f"Vybrano / zkopirovano: {copied}"
-    )
+    print(f"Vybrano / zkopirovano: {copied}")
 
-    print(
-        f"Prepsano ve vystupu  : {overwritten}"
-    )
+    print(f"Prepsano ve vystupu  : {overwritten}")
 
-    print(
-        f"Ignorovano           : {len(ignored)}"
-    )
+    print(f"Ignorovano           : {len(ignored)}")
 
     print()
 
-    print(
-        "Priorita: EN > CZ > DE"
-    )
+    print("Priorita: EN > CZ > DE")
 
     print()
 
-    print(
-        f"Vysledne JSONy jsou zde:"
-    )
+    print("Vysledne JSONy jsou zde:")
 
-    print(
-        OUTPUT_DIR
-    )
+    print(OUTPUT_DIR)
 
     # --------------------------------------------------------
     # Ignorovane soubory
     # --------------------------------------------------------
 
     if ignored:
-
         print()
-        print(
-            "Soubory neodpovidajici vzoru:"
-        )
+        print("Soubory neodpovidajici vzoru:")
 
         for file in ignored:
-
-            print(
-                f"  ! {file.name}"
-            )
+            print(f"  ! {file.name}")
 
 
 if __name__ == "__main__":

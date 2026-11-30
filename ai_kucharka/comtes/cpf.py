@@ -1,10 +1,7 @@
 from __future__ import annotations
 
-from email import header
 import logging
-import os
 from typing import Any
-from unittest import result
 
 import pandas as pd
 
@@ -24,11 +21,7 @@ header_labels = {
     "order_received": ["Order received", "Datum příjmu objednávky", "Empfang der Proben am"],
     "test_date": ["Test date", "Datum zkoušky", "Durchführung der Versuche am"],
     "report_date": ["Report date", "Datum vydání protokolu", "Prüfung abgeschlossen am"],
-    "comtes_job_number": [
-        "COMTES FHT job number",
-        "Číslo zakázky COMTES FHT",
-        "Auftragsnummer COMTES FHT"
-    ],
+    "comtes_job_number": ["COMTES FHT job number", "Číslo zakázky COMTES FHT", "Auftragsnummer COMTES FHT"],
     "note": ["Note", "Poznámka", "Note"],
 }
 
@@ -120,7 +113,6 @@ customer_requirement_labels = [
     "Data provided by the customer:",
     "Data poskytnutá zákazníkem",
     "Vom Kunden zur Verfügung gestellte Daten",
-    
 ]
 
 written_by_labels = [
@@ -209,9 +201,7 @@ test_tables = {
 }
 
 
-
 class CPFWordFile(WordFile):
-
     def get_cpf_data(self) -> dict:
         return {
             "source": self.name,
@@ -222,34 +212,20 @@ class CPFWordFile(WordFile):
 
     def get_cpf_header(self) -> dict[str, Any]:
 
-
-            
-
         # ---------------------------------------------------------
         # Základní atributy hlavičky
         # ---------------------------------------------------------
-        result = {
-            key: self.find_values_next_to_labels(labels)
-            for key, labels in header_labels.items()
-        }
+        result = {key: self.find_values_next_to_labels(labels) for key, labels in header_labels.items()}
 
         # Odstranění duplicitních hodnot test_code při zachování pořadí
         if result.get("test_code"):
             result["test_code"] = list(dict.fromkeys(result["test_code"]))
 
-        result = {
-            key: values
-            for key, values in result.items()
-            if values
-        }
+        result = {key: values for key, values in result.items() if values}
 
         # Odstranění neplatných hodnot z heat_number
         if result.get("heat_number"):
-            result["heat_number"] = [
-                value
-                for value in result["heat_number"]
-                if str(value).strip().lower() != "specimen"
-            ]
+            result["heat_number"] = [value for value in result["heat_number"] if str(value).strip().lower() != "specimen"]
 
             if not result["heat_number"]:
                 del result["heat_number"]
@@ -263,9 +239,7 @@ class CPFWordFile(WordFile):
         #
         # Rozdělujeme pouze na prvním "/".
         # ---------------------------------------------------------
-        material_heat_number = self.find_values_next_to_labels(
-            material_heat_number_labels
-        )
+        material_heat_number = self.find_values_next_to_labels(material_heat_number_labels)
 
         if material_heat_number:
             materials = []
@@ -286,9 +260,7 @@ class CPFWordFile(WordFile):
             if heat_numbers:
                 result["heat_number"] = heat_numbers
 
-        job_number_note = self.find_values_next_to_labels(
-            job_number_note_labels
-        )
+        job_number_note = self.find_values_next_to_labels(job_number_note_labels)
 
         if job_number_note:
             for value in job_number_note[:1]:
@@ -298,9 +270,7 @@ class CPFWordFile(WordFile):
                     result["job_number"] = [job_number.strip()]
                     result["note"] = [note.strip()]
 
-        material_drawing = self.find_values_next_to_labels(
-            material_drawing_labels
-        )
+        material_drawing = self.find_values_next_to_labels(material_drawing_labels)
 
         if material_drawing:
             for value in material_drawing[:1]:
@@ -310,9 +280,7 @@ class CPFWordFile(WordFile):
                     result["material"] = [material.strip()]
                     result["drawing_number"] = [drawing_number.strip()]
 
-        job_number_drawing = self.find_values_next_to_labels(
-            job_number_drawing_labels
-        )
+        job_number_drawing = self.find_values_next_to_labels(job_number_drawing_labels)
 
         if job_number_drawing:
             for value in job_number_drawing[:1]:
@@ -322,9 +290,7 @@ class CPFWordFile(WordFile):
                     result["job_number"] = [job_number.strip()]
                     result["drawing_number"] = [drawing_number.strip()]
 
-        heat_number_material = self.find_values_next_to_labels(
-            heat_number_material_labels
-        )
+        heat_number_material = self.find_values_next_to_labels(heat_number_material_labels)
 
         if heat_number_material:
             for value in heat_number_material[:1]:
@@ -333,9 +299,7 @@ class CPFWordFile(WordFile):
 
                     # Werkstoff/Schmelzennummer:
                     # materiál / číslo tavby
-                    if self.find_values_next_to_labels(
-                        ["Werkstoff/Schmelzenummer"]
-                    ):
+                    if self.find_values_next_to_labels(["Werkstoff/Schmelzenummer"]):
                         result["material"] = [first.strip()]
                         result["heat_number"] = [second.strip()]
                     else:
@@ -345,9 +309,7 @@ class CPFWordFile(WordFile):
                         result["material"] = [second.strip()]
 
         # Job number / Material – společná buňka v hlavičce
-        job_number_material = self.find_values_next_to_labels(
-            job_number_material_labels
-        )
+        job_number_material = self.find_values_next_to_labels(job_number_material_labels)
 
         # Zkusíme najít hodnotu přímo v tabulkách Wordu,
         # pokud standardní hledání neuspělo.
@@ -360,14 +322,8 @@ class CPFWordFile(WordFile):
 
                         label = str(cell).strip().lower()
 
-                        if (
-                            "job number" in label
-                            and "material" in label
-                            and i + 1 < len(row)
-                        ):
-                            job_number_material.append(
-                                str(row[i + 1]).strip()
-                            )
+                        if "job number" in label and "material" in label and i + 1 < len(row):
+                            job_number_material.append(str(row[i + 1]).strip())
                             break
 
                     if job_number_material:
@@ -385,7 +341,6 @@ class CPFWordFile(WordFile):
                 result["job_number"] = [job_number.strip()]
                 result["material"] = [material.strip()]
 
-   
         # ---------------------------------------------------------
         # VARIANTA 3
         # Test code / Heat number
@@ -401,9 +356,7 @@ class CPFWordFile(WordFile):
         # ---------------------------------------------------------
         test_code_heat_number = []
 
-        values = self.find_values_next_to_labels(
-            test_code_heat_number_labels
-        )
+        values = self.find_values_next_to_labels(test_code_heat_number_labels)
 
         for value in values:
             for item in value.split(";"):
@@ -444,16 +397,12 @@ class CPFWordFile(WordFile):
 
             result["test_code_heat_number"] = unique_items
 
-        return result 
-
-
-
+        return result
 
     def get_cpf_tests(self) -> dict[str, list[dict[str, str]]]:
         tests = {}
 
         for name, (header_row, columns) in test_tables.items():
-
             # ---------------------------------------------------------
             # HARDNESS
             # ---------------------------------------------------------
@@ -470,11 +419,7 @@ class CPFWordFile(WordFile):
                 for table in self.tables:
                     header = list(table.table_lower[header_row])
 
-                    if (
-                        any(label.lower() in header for label in specimen_labels)
-                        and any(label.lower() in header for label in hardness_labels)
-                        and any(label.lower() in header for label in average_labels)
-                    ):
+                    if any(label.lower() in header for label in specimen_labels) and any(label.lower() in header for label in hardness_labels) and any(label.lower() in header for label in average_labels):
                         hardness_table = table
                         break
 
@@ -484,37 +429,22 @@ class CPFWordFile(WordFile):
 
                 header = list(hardness_table.table_lower[header_row])
 
-                specimen_idx = next(
-                    i
-                    for i, value in enumerate(header)
-                    if value in [label.lower() for label in specimen_labels]
-                )
+                specimen_idx = next(i for i, value in enumerate(header) if value in [label.lower() for label in specimen_labels])
 
-                hardness_indices = [
-                    i
-                    for i, value in enumerate(header)
-                    if value in [label.lower() for label in hardness_labels]
-                ]
+                hardness_indices = [i for i, value in enumerate(header) if value in [label.lower() for label in hardness_labels]]
 
-                average_idx = next(
-                    i
-                    for i, value in enumerate(header)
-                    if value in [label.lower() for label in average_labels]
-                )
+                average_idx = next(i for i, value in enumerate(header) if value in [label.lower() for label in average_labels])
 
                 rows = []
 
-                for row in hardness_table.table[header_row + 1:]:
+                for row in hardness_table.table[header_row + 1 :]:
                     if pd.isnull(row[specimen_idx]) or row[specimen_idx] == "":
                         continue
 
                     rows.append(
                         {
                             "Specimen": to_python_str(row[specimen_idx]),
-                            "Hardness measurements": ", ".join(
-                                to_python_str(row[i]).rstrip(",").strip()
-                                for i in hardness_indices
-                            ),
+                            "Hardness measurements": ", ".join(to_python_str(row[i]).rstrip(",").strip() for i in hardness_indices),
                             "Average": to_python_str(row[average_idx]),
                         }
                     )
@@ -552,10 +482,7 @@ class CPFWordFile(WordFile):
                     for row_index in range(len(table.table_lower)):
                         header = list(table.table_lower[row_index])
 
-                        if all(
-                            any(alias.lower() in header for alias in aliases)
-                            for aliases in column_aliases.values()
-                        ):
+                        if all(any(alias.lower() in header for alias in aliases) for aliases in column_aliases.values()):
                             impact_table = table
                             impact_header_row = row_index
                             break
@@ -567,22 +494,13 @@ class CPFWordFile(WordFile):
                     tests[name] = []
                     continue
 
-                header = list(
-                    impact_table.table_lower[impact_header_row]
-                )
+                header = list(impact_table.table_lower[impact_header_row])
 
-                impact_indices = {
-                    output_name: next(
-                        i
-                        for i, value in enumerate(header)
-                        if value in [alias.lower() for alias in aliases]
-                    )
-                    for output_name, aliases in column_aliases.items()
-                }
+                impact_indices = {output_name: next(i for i, value in enumerate(header) if value in [alias.lower() for alias in aliases]) for output_name, aliases in column_aliases.items()}
 
                 rows = []
 
-                for row in impact_table.table[impact_header_row + 2:]:
+                for row in impact_table.table[impact_header_row + 2 :]:
                     specimen = row[impact_indices["Specimen"]]
 
                     if pd.isnull(specimen) or str(specimen).strip() == "":
@@ -595,12 +513,7 @@ class CPFWordFile(WordFile):
                     ):
                         continue
 
-                    rows.append(
-                        {
-                            output_name: to_python_str(row[index])
-                            for output_name, index in impact_indices.items()
-                        }
-                    )
+                    rows.append({output_name: to_python_str(row[index]) for output_name, index in impact_indices.items()})
 
                 tests[name] = rows
                 continue
@@ -635,10 +548,7 @@ class CPFWordFile(WordFile):
                     for row_index in range(len(table.table_lower)):
                         header = list(table.table_lower[row_index])
 
-                        if all(
-                            any(alias.lower() in header for alias in aliases)
-                            for aliases in column_aliases.values()
-                        ):
+                        if all(any(alias.lower() in header for alias in aliases) for aliases in column_aliases.values()):
                             tensile_table = table
                             tensile_header_row = row_index
                             break
@@ -650,38 +560,23 @@ class CPFWordFile(WordFile):
                     tests[name] = []
                     continue
 
-                header = list(
-                    tensile_table.table_lower[tensile_header_row]
-                )
+                header = list(tensile_table.table_lower[tensile_header_row])
 
-                tensile_indices = {
-                    output_name: next(
-                        i
-                        for i, value in enumerate(header)
-                        if value in [alias.lower() for alias in aliases]
-                    )
-                    for output_name, aliases in column_aliases.items()
-                }
+                tensile_indices = {output_name: next(i for i, value in enumerate(header) if value in [alias.lower() for alias in aliases]) for output_name, aliases in column_aliases.items()}
 
                 rows = []
 
-                for row in tensile_table.table[tensile_header_row + 2:]:
+                for row in tensile_table.table[tensile_header_row + 2 :]:
                     specimen = row[tensile_indices["Specimen"]]
 
                     if pd.isnull(specimen) or str(specimen).strip() == "":
                         continue
 
-                    rows.append(
-                        {
-                            output_name: to_python_str(row[index])
-                            for output_name, index in tensile_indices.items()
-                        }
-                    )
+                    rows.append({output_name: to_python_str(row[index]) for output_name, index in tensile_indices.items()})
 
                 tests[name] = rows
 
         return tests
-
 
     def get_cpf_methods(self) -> list[dict[str, str]]:
         methods = []
@@ -689,24 +584,15 @@ class CPFWordFile(WordFile):
         customer_requirements = self.get_cpf_customer_requirements()
 
         for key, value in self.find_labelled_paragraphs(method_labels):
-
             if key == "name":
-
-                method = {
-                    "name": value
-                }
+                method = {"name": value}
 
                 method_name = value.strip().casefold()
 
                 for series, labels in test_series_labels.items():
-
-                    normalized_labels = [
-                        label.strip().casefold()
-                        for label in labels
-                    ]
+                    normalized_labels = [label.strip().casefold() for label in labels]
 
                     if method_name in normalized_labels:
-
                         method["test_series"] = series
 
                         requirement = customer_requirements.get(series)
@@ -736,11 +622,7 @@ class CPFWordFile(WordFile):
         paragraphs = self.file.element.body.xpath(".//w:p")
 
         for paragraph in paragraphs:
-
-            text = "".join(
-                node.text or ""
-                for node in paragraph.xpath(".//w:t")
-            ).strip()
+            text = "".join(node.text or "" for node in paragraph.xpath(".//w:t")).strip()
 
             if not text:
                 continue
@@ -754,11 +636,8 @@ class CPFWordFile(WordFile):
             detected_series = None
 
             for series, labels in test_series_labels.items():
-
                 for label in labels:
-
                     if label.casefold() in text_normalized:
-
                         detected_series = series
                         current_series = series
 
@@ -777,10 +656,8 @@ class CPFWordFile(WordFile):
             # --------------------------------------------------
 
             for label in customer_requirement_labels:
-
                 if text_normalized.startswith(label.casefold()):
-
-                    value = text[len(label):].strip()
+                    value = text[len(label) :].strip()
                     value = value.lstrip(" :\u00a0")
 
                     self.logger.debug(
@@ -789,7 +666,6 @@ class CPFWordFile(WordFile):
                     )
 
                     if value and current_series:
-
                         requirements[current_series] = value
 
                     break
@@ -828,8 +704,7 @@ class CPFData(Data):
             )
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
-        return (isinstance(file, CPFWordFile)
-        )
+        return isinstance(file, CPFWordFile)
 
     def extract_file_information(
         self,
