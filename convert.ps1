@@ -3,7 +3,7 @@
 $arguments = @("-u", "convert.py") + ($args | ForEach-Object { "`"$_`"" })
 Start-Process -WindowStyle Hidden `
   -WorkingDirectory $PSScriptRoot `
-  -FilePath "venv/Scripts/python.exe" `
+  -FilePath ".venv/Scripts/python.exe" `
   -ArgumentList $arguments `
   -RedirectStandardOutput "output.log" `
   -RedirectStandardError "error.log"

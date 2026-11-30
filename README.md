@@ -1,17 +1,23 @@
 # AI Kuchařka
 
 [![CI](https://github.com/sadda/ai-kucharka/actions/workflows/ci.yml/badge.svg)](https://github.com/sadda/ai-kucharka/actions/workflows/ci.yml)
+[![Docs](https://img.shields.io/badge/docs-online-blue)](https://sadda.github.io/ai-kucharka/)
 
-Python Crawler pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace. Zpracování lze přizpůsobit pro různé společnosti.
+Python Crawler pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace, které ukládá do souborů `.json`. Zpracování lze přizpůsobit pro různé společnosti.
 
-## 📖 [Dokumentace](https://sadda.github.io/ai-kucharka/)
+## Rychlý start
 
-## Spuštění
+Po instalaci [uv](https://docs.astral.sh/uv/):
 
 ```bash
-python convert.py                                      # výchozí konfigurace configs/company123.toml
-python convert.py --config configs/moje.local.toml     # vlastní konfigurace
-python convert.py ZAK001 ZAK002                        # pouze vybrané zakázky
+git clone https://github.com/sadda/ai-kucharka
+cd ai-kucharka
+uv venv --python 3.12
+uv pip install -e .
+source .venv/bin/activate          # Windows: .venv\Scripts\activate
+python convert.py                  # ukázková data, výsledky v results/Company123
 ```
 
-Na Windows lze stejné argumenty předat skriptu `.\convert.ps1`. Vlastní konfiguraci vytvořte zkopírováním `configs/company123.toml` do `configs/<název>.local.toml`; tyto soubory git ignoruje.
+## Dokumentace
+
+[Dokumentace](https://sadda.github.io/ai-kucharka/) popisuje instalaci, konfiguraci, spuštění na vlastních datech, formát výstupů a vytvoření nové implementace.
