@@ -1,27 +1,35 @@
 # Instalace
 
-## Co potřebuji před spuštěním
+Všechny příkazy se spouští v terminálu. Na Windows otevřete **PowerShell** (nabídka Start → napište „PowerShell“), na Linuxu a Macu aplikaci **Terminál**.
 
-Pro práci s crawlerem je potřeba:
+## Krok 1: Instalace Git a uv
 
-- **Git**
-- **[uv](https://docs.astral.sh/uv/)** – nástroj pro instalaci Pythonu a knihoven
-- **Visual Studio Code** nebo jiný editor
-- přístup k repozitáři [AI Kuchařka](https://github.com/sadda/ai-kucharka)
+[Git](https://git-scm.com/) slouží ke stažení projektu a [uv](https://docs.astral.sh/uv/) k instalaci Pythonu a potřebných knihoven.
 
-Crawler vyžaduje **Python 3.11 nebo novější**. Pokud jej v počítači nemáte, `uv` jej stáhne automaticky.
+=== "Windows"
 
-Potřebné Python knihovny jsou definované přímo v projektu pomocí souboru `pyproject.toml`. Mezi používané knihovny patří například `pandas`, `numpy`, `openpyxl`, `python-docx`, `tqdm` a `xlrd`.
+    ```
+    winget install --id Git.Git -e
+    powershell -ExecutionPolicy ByPass -c "irm https://astral.sh/uv/install.ps1 | iex"
+    ```
 
-Všechny příkazy se spouští v terminálu.
+=== "Linux"
 
----
+    ```
+    sudo apt install git
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
 
-## Instalace krok za krokem
+=== "Mac"
 
-**Krok 1.** Nainstalujte Git a uv podle [návodu Image Comparator](https://sadda.github.io/image-comparator/installation/#step-1-install-git-and-uv).
+    ```
+    xcode-select --install
+    curl -LsSf https://astral.sh/uv/install.sh | sh
+    ```
 
-**Krok 2.** Stáhněte repozitář a nainstalujte jej:
+Po instalaci terminál zavřete a otevřete znovu, aby byly příkazy `git` a `uv` dostupné.
+
+## Krok 2: Stažení a instalace projektu
 
 ```
 git clone https://github.com/sadda/ai-kucharka
@@ -31,28 +39,6 @@ uv pip install -e .
 ```
 
 Tím se ve složce `.venv` vytvoří virtuální prostředí a nainstaluje se do něj projekt i potřebné knihovny.
-
-**Krok 3.** Aktivujte prostředí:
-
-=== "Windows"
-
-    ```
-    .venv\Scripts\activate
-    ```
-
-=== "Linux, Mac"
-
-    ```
-    source .venv/bin/activate
-    ```
-
-Prostředí je nutné aktivovat při každém otevření nového terminálu. Ve Visual Studio Code stačí jednou vybrat interpret `.venv` (**Python: Select Interpreter**).
-
-<!-- OBRÁZEK: Otevřený projekt AI Kuchařka ve Visual Studio Code -->
-
-Tím je základní prostředí crawleru připravené. Funkčnost lze ověřit spuštěním [ukázkového příkladu](quickstart.md).
-
----
 
 ## Aktualizace
 

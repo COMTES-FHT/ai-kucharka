@@ -2,11 +2,21 @@
 
 Repozitář obsahuje ukázková data `data/Company123` a konfiguraci `configs/company123.toml`, na kterých lze celý postup vyzkoušet bez vlastních dokumentů.
 
-Po [instalaci](installation.md) a aktivaci prostředí spusťte v kořenové složce projektu:
+Po [instalaci](installation.md) aktivujte ve složce `ai-kucharka` prostředí a pusťte crawler.
 
-```bash
-python convert.py
-```
+=== "Windows"
+
+    ```
+    .venv\Scripts\activate
+    python convert.py
+    ```
+
+=== "Linux, Mac"
+
+    ```
+    source .venv/bin/activate
+    python convert.py
+    ```
 
 Crawler zpracuje dvě ukázkové zakázky `ZAK001` a `ZAK002` a výsledky uloží do složky `results/Company123`:
 

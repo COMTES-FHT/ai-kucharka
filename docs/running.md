@@ -1,6 +1,6 @@
 # Spuštění crawleru
 
-Crawler se spouští pomocí souboru `convert.py`. Spuštění je možné přímo z editoru nebo pomocí terminálu. Před spuštěním musí být aktivní prostředí `.venv`, viz [Instalace](installation.md).
+Crawler se spouští pomocí souboru `convert.py`. Spuštění je možné přímo z editoru nebo pomocí terminálu. Před spuštěním musí být aktivní prostředí `.venv`, viz [Rychlý start](quickstart.md).
 
 ## Spuštění z editoru
 

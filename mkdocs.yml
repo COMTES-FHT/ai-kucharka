@@ -19,8 +19,8 @@ markdown_extensions:
 
 nav:
   - Úvod: index.md
-  - Rychlý start: quickstart.md
   - Instalace: installation.md
+  - Rychlý start: quickstart.md
   - Vlastní data:
     - Konfigurace a vstupní data: configuration.md
     - Spuštění crawleru: running.md
