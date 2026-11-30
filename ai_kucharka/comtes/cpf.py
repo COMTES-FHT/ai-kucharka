@@ -822,10 +822,8 @@ class CPFData(Data):
         super().__init__(root, order_name, logger)
         self.cpf: list[dict] = []
 
-    def save(self, path: str) -> None:
+    def save_json(self, path: str) -> None:
         import json
-
-       
 
         with open(path, "w", encoding="utf-8") as f:
             json.dump(
@@ -833,7 +831,9 @@ class CPFData(Data):
                 f,
                 ensure_ascii=False,
                 indent=2,
+                default=str,
             )
+
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return (isinstance(file, CPFWordFile)
         )
