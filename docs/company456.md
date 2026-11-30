@@ -82,12 +82,3 @@ jupyter notebook scripts/Company456
 ```
 
 <!-- OBRÁZEK: Tabulka výsledků v analysis.ipynb pro Company456 -->
-
-## Implementace
-
-Celá implementace je ve složce `ai_kucharka/company456`:
-
-- `config.py` – hledané popisky a jejich varianty (česky i anglicky),
-- `data.py` – třída `Company456Data`, která určuje, které dokumenty se použijí a co se z nich získá.
-
-Konfigurace je v souboru `configs/company456.toml`. Ukázková data lze znovu vytvořit skriptem `scripts/Company456/generate_data.py` (vyžaduje LibreOffice).

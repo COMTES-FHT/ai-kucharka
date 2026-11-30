@@ -39,7 +39,7 @@ results/
 - `file_names`, `metadata` – nalezené dokumenty,
 - `results` – získané informace; jejich struktura závisí na implementaci.
 
-Výjimkou je implementace CPF, která ukládá pouze obsah `results`, viz [COMTES](comtes.md).
+Implementace může nastavit `save_envelope = False`; pak soubor obsahuje pouze obsah `results`.
 
 V Pythonu lze výsledek načíst zpět:
 
