@@ -12,7 +12,7 @@ Skripty ve složce `scripts` se spouští z kořenové složky projektu.
 
 ## Zakázky
 
-Výsledky zakázek zpracovává notebook `scripts/COMTES_Analysis/analysis.ipynb`. Načte výsledky ze složky `root_output` konfigurace `configs/comtes.local.toml`, převede materiály a chemické složení na EDA a vytvoří soubory `results.xlsx` a `eda_info.csv`.
+Výsledky zakázek zpracovává notebook `scripts/COMTES_Analysis/analysis.ipynb`. Načte výsledky ze složky `root_output` konfigurace `configs/comtes.local.toml`, převede materiály a chemické složení na EDA a vytvoří v této složce soubory `results.xlsx` a `eda_info.csv`.
 
 V konfiguraci lze nastavit `replace_source` – seznam dvojic `[původní, nová]` pro nahrazení začátku cest k dokumentům ve výstupech, například když jsou dokumenty na sdíleném disku dostupné pod jinou cestou:
 

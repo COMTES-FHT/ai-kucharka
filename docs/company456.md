@@ -75,7 +75,7 @@ Pro každou zakázku vzniknou údaje z objednávky a seznam protokolů s výsled
 
 ## Analýza výsledků
 
-Notebook `scripts/Company456/analysis.ipynb` spojí údaje o zakázkách s výsledky zkoušek do tabulky s jedním řádkem pro každý vzorek, zobrazí chybějící hodnoty a průměrné výsledky podle materiálu a uloží tabulku do souboru `results.xlsx`. Sloupec `source` obsahuje odkazy, které otevřou zdrojový dokument.
+Notebook `scripts/Company456/analysis.ipynb` spojí údaje o zakázkách s výsledky zkoušek do tabulky s jedním řádkem pro každý vzorek, zobrazí chybějící hodnoty a průměrné výsledky podle materiálu a uloží tabulku do souboru `results/Company456/results.xlsx`. Sloupec `source` obsahuje odkazy, které otevřou zdrojový dokument.
 
 ```
 jupyter notebook scripts/Company456

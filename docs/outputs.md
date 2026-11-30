@@ -57,7 +57,7 @@ Pro další práci s výsledky ukázkových dat slouží notebook:
 scripts/Company123/analysis.ipynb
 ```
 
-Notebook načte vytvořené `.json` soubory, zobrazí je v přehledné tabulce (jeden řádek pro každou zakázku) a uloží ji do Excelu `results.xlsx`. Lze jej použít jako vzor pro analýzu vlastních dat.
+Notebook načte vytvořené `.json` soubory, zobrazí je v přehledné tabulce (jeden řádek pro každou zakázku) a uloží ji do Excelu `results.xlsx` ve složce `root_output`. Lze jej použít jako vzor pro analýzu vlastních dat.
 
 Notebook se otevře příkazem:
 

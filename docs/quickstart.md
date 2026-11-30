@@ -37,6 +37,6 @@ Výsledky lze zobrazit v přehledné tabulce a uložit do Excelu notebookem `scr
 jupyter notebook scripts/Company123
 ```
 
-V prohlížeči otevřete `analysis.ipynb` a spusťte všechny buňky (**Run → Run All Cells**). Notebook zobrazí tabulku s jedním řádkem pro každou zakázku a uloží ji do souboru `results.xlsx` ve složce notebooku. Podrobnosti jsou v části [Výstupy](outputs.md#analyza-vysledku).
+V prohlížeči otevřete `analysis.ipynb` a spusťte všechny buňky (**Run → Run All Cells**). Notebook zobrazí tabulku s jedním řádkem pro každou zakázku a uloží ji do souboru `results/Company123/results.xlsx`. Podrobnosti jsou v části [Výstupy](outputs.md#analyza-vysledku).
 
 <!-- OBRÁZEK: Tabulka výsledků v analysis.ipynb -->
