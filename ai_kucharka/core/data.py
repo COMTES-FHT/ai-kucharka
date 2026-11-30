@@ -341,6 +341,8 @@ class ExcelFile(File):
 class Data(ABC):
     excel_file_cls: ClassVar[type[ExcelFile]]
     word_file_cls: ClassVar[type[WordFile]]
+    # If False, only results_to_json() is saved, without root, file names and metadata
+    save_envelope: ClassVar[bool] = True
 
     def __init__(
         self,
@@ -436,10 +438,20 @@ class Data(ABC):
     def load(cls: type[TData], path: str, logger: logging.Logger | None = None) -> TData:
         with open(path, encoding="utf-8") as f:
             obj = json.load(f)
-        return cls.from_json(obj, logger)
+        if cls.save_envelope:
+            return cls.from_json(obj, logger)
+        if logger is None:
+            logger = _default_logger
+        order_name = os.path.splitext(os.path.basename(path))[0]
+        data = cls("", order_name, logger)
+        data.results_from_json(obj)
+        return data
 
     def save(self, path: str) -> None:
-        obj = self.to_json()
+        if self.save_envelope:
+            obj = self.to_json()
+        else:
+            obj = self.results_to_json()
         with open(path, "w", encoding="utf-8") as f:
             json.dump(obj, f, ensure_ascii=False, indent=2, default=str)
 

@@ -73,7 +73,7 @@ for order_name in tqdm(order_names):
         result_name = f"{root_output}/{order_number.replace('/', '_')}_{language}.json"
 
         if overwrite or not os.path.exists(result_name):
-            data.save_json(result_name)
+            data.save(result_name)
 
     data.close_files()
 close_logger()

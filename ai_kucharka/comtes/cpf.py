@@ -1,6 +1,5 @@
 from __future__ import annotations
 
-import json
 import logging
 from typing import Any
 
@@ -685,6 +684,7 @@ class CPFWordFile(WordFile):
 class CPFData(Data):
     excel_file_cls = ExcelFile
     word_file_cls = CPFWordFile
+    save_envelope = False
 
     def __init__(
         self,
@@ -694,16 +694,6 @@ class CPFData(Data):
     ) -> None:
         super().__init__(root, order_name, logger)
         self.cpf: list[dict] = []
-
-    def save_json(self, path: str) -> None:
-        with open(path, "w", encoding="utf-8") as f:
-            json.dump(
-                self.cpf,
-                f,
-                ensure_ascii=False,
-                indent=2,
-                default=str,
-            )
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return isinstance(file, CPFWordFile)
