@@ -9,9 +9,8 @@ Například:
 ```text
 results/
 └── Company123/
-    ├── Zakazka001.json
-    ├── Zakazka002.json
-    └── Zakazka003.json
+    ├── ZAK001.json
+    └── ZAK002.json
 ```
 
 <!-- OBRÁZEK: Složka results s vytvořenými .json soubory -->
@@ -50,34 +49,21 @@ from ai_kucharka.company123 import Company123Data
 data = Company123Data.load("results/Company123/ZAK001.json")
 ```
 
-## Kontrola výstupů
-
-Po dokončení crawleru stačí zkontrolovat výstupní složku a ověřit, že pro očekávané položky vznikly odpovídající `.json` soubory.
-
 ## Analýza výsledků
 
-Pro podrobnější kontrolu a další zpracování slouží notebook:
+Pro další práci s výsledky ukázkových dat slouží notebook:
 
 ```text
-scripts/COMTES_Analysis/analysis.ipynb
+scripts/Company123_Analysis/analysis.ipynb
 ```
 
-`analysis.ipynb` načítá vytvořené `.json` soubory a umožňuje získaná data dále zpracovat, kontrolovat, analyzovat a zobrazit v přehlednější podobě.
+Notebook načte vytvořené `.json` soubory, zobrazí je v přehledné tabulce (jeden řádek pro každou zakázku) a uloží ji do Excelu `results.xlsx`. Lze jej použít jako vzor pro analýzu vlastních dat.
 
-Výsledná data lze podle potřeby připravit také pro další použití, například export do Excelu.
+Pro spuštění notebooku je potřeba nainstalovat Jupyter:
 
-Celý proces lze zjednodušeně znázornit:
-
-```text
-Word / Excel
-      ↓
-   Crawler
-      ↓
-    .json
-      ↓
-analysis.ipynb
-      ↓
-Zpracování a analýza výsledků
+```bash
+uv pip install jupyter
+jupyter notebook scripts/Company123_Analysis
 ```
 
 <!-- OBRÁZEK: Screenshot otevřeného analysis.ipynb a zobrazených výsledků -->
