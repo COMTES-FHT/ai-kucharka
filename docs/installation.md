@@ -32,7 +32,7 @@ Po instalaci terminál zavřete a otevřete znovu, aby byly příkazy `git` a `u
 ## Krok 2: Stažení a instalace projektu
 
 ```
-git clone https://github.com/sadda/ai-kucharka
+git clone https://github.com/COMTES-FHT/ai-kucharka
 cd ai-kucharka
 uv venv --python 3.12
 uv pip install -e .
