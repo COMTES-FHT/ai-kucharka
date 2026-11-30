@@ -21,6 +21,7 @@ nav:
   - Úvod: index.md
   - Instalace: installation.md
   - Rychlý start: quickstart.md
+  - Složitější příklad: company456.md
   - Vlastní data:
     - Konfigurace a vstupní data: configuration.md
     - Spuštění crawleru: running.md
