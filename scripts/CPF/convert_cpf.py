@@ -9,7 +9,7 @@ from typing import Any, cast
 from tqdm import tqdm
 
 from ai_kucharka import MSOffice, close_logger, filter_warnings, get_logger
-from ai_kucharka.comtes.cpf import CPFData
+from ai_kucharka.cpf import CPFData
 
 DEFAULT_CONFIG = "configs/cpf.local.toml"
 
@@ -41,7 +41,6 @@ filter_warnings()
 logger = get_logger()
 office = None
 if platform.system() == "Windows":
-    MSOffice.kill_all()
     office = MSOffice(logger)
 
 os.makedirs(root_output, exist_ok=True)
@@ -76,4 +75,7 @@ for order_name in tqdm(order_names):
             data.save(result_name)
 
     data.close_files()
+
+if office is not None:
+    office.close()
 close_logger()

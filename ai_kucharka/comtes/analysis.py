@@ -8,16 +8,17 @@ from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.utils import get_column_letter
 from openpyxl.worksheet.table import Table, TableStyleInfo
 
-from ..core.data import Info, InfoComposition, InfoStr
+from ..core.data import Info
+from ..utils import normalize_value, to_str
 from .data import ComtesData, list_of_tests
 
 
-def convert_materials(compositions: list[InfoComposition]) -> list[Info]:
+def convert_materials(compositions: list[Info]) -> list[Info]:
     compositions_new = []
     for composition_old in compositions:
         composition_new = {}
         multiple_values = False
-        for material, value in composition_old.value:
+        for material, value in composition_old["value"]:
             # If there are no digits, skip
             if not any(ch.isdigit() for ch in value):
                 continue
@@ -40,7 +41,7 @@ def convert_materials(compositions: list[InfoComposition]) -> list[Info]:
             continue
         # Add the new composition into the list
         if len(composition_new) >= 1:
-            compositions_new.append(Info(composition_new, composition_old.source))
+            compositions_new.append(Info(value=composition_new, source=composition_old["source"]))
     return _merge_adjacent(compositions_new)
 
 
@@ -50,9 +51,9 @@ def _merge_adjacent(infos: list[Info]) -> list[Info]:
 
     infos_new = [deepcopy(infos[0])]
     for i in range(1, len(infos)):
-        new_dict = infos_new[-1].value
-        old_dict = infos[i].value
-        if infos[i].source == infos_new[-1].source and new_dict.keys().isdisjoint(old_dict.keys()):
+        new_dict = infos_new[-1]["value"]
+        old_dict = infos[i]["value"]
+        if infos[i]["source"] == infos_new[-1]["source"] and new_dict.keys().isdisjoint(old_dict.keys()):
             new_dict.update(old_dict)
         else:
             infos_new.append(deepcopy(infos[i]))
@@ -69,7 +70,7 @@ def export_dataframe(df: pd.DataFrame, filename: str, replace_source: list[tuple
         mask = df_values[col].isnull()
         for i in mask[mask].index:
             df_values.at[i, col] = []
-        df_values[col] = df_values[col].apply(lambda xs: [str(x.value) for x in xs])
+        df_values[col] = df_values[col].apply(lambda xs: [str(x["value"]) for x in xs])
         df_values[col] = df_values[col].apply(lambda xs: "\n".join(xs))
         df_values[col] = df_values[col].replace({"": " "})
 
@@ -88,7 +89,7 @@ def export_dataframe(df: pd.DataFrame, filename: str, replace_source: list[tuple
             value = df_row[col]
             if isinstance(value, list) and len(value) == 1:
                 cell = ws.cell(row=i, column=j)
-                source = value[0].source
+                source = value[0]["source"]
                 for x, y in replace_source:
                     source = source.replace(x, y)
                 cell.hyperlink = source
@@ -207,12 +208,11 @@ def process_files(root: str) -> tuple[pd.DataFrame, pd.DataFrame]:
         data = ComtesData.load(f"{root}/{file_name}", None)
         # Fix integers which should not be there
         for info in data.material:
-            info.to_str()
-            info.normalize_value()
+            info["value"] = normalize_value(to_str(info["value"]))
         tests = []
         for data_file_name, (_, _, test_type) in zip(data.file_names, data.tests):
             if test_type != "":
-                tests.append(InfoStr(test_type, data_file_name))
+                tests.append(Info(value=test_type, source=data_file_name))
         results.append(
             {
                 "File": order_name,

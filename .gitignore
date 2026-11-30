@@ -6,8 +6,6 @@ configs/*.local.toml
 /.vscode/
 /data/CPF/
 /data/Deniky/
-/scripts/**/results.xlsx
-/scripts/**/eda_info.csv
 
 # Byte-compiled / optimized / DLL files
 __pycache__/

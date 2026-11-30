@@ -1,7 +1,9 @@
 import datetime
 import logging
+import numbers
 import os
 import re
+import unicodedata
 import warnings
 from collections.abc import Sequence
 from typing import Any
@@ -117,7 +119,15 @@ def collapse_whitespace(x: np.ndarray | Sequence[str]) -> np.ndarray:
 
 
 def split_unit(label: str) -> tuple[str, str | None]:
-    # "Laser power [W]" -> ("Laser power", "W")
+    """Splits a label into a name and a unit in square brackets.
+
+    Args:
+        label (str): Label such as "Laser power [W]".
+
+    Returns:
+        Name and unit such as ("Laser power", "W"), the unit is None if missing.
+    """
+
     label = " ".join(label.split())
     match = re.fullmatch(r"(.*?)\s*\[([^\]]*)\]", label)
     if match is None:
@@ -126,7 +136,15 @@ def split_unit(label: str) -> tuple[str, str | None]:
 
 
 def parse_number(x: Any) -> Any:
-    # Numeric strings with decimal comma or dot are converted, everything else is returned unchanged
+    """Converts numeric strings with a decimal comma or dot to numbers.
+
+    Args:
+        x (Any): Value such as "642,5".
+
+    Returns:
+        Integer or float for numeric strings, otherwise the unchanged value.
+    """
+
     if isinstance(x, str) and re.fullmatch(r"[+-]?\d+([.,]\d+)?", x.strip()):
         value = float(x.strip().replace(",", "."))
         return int(value) if value.is_integer() else value
@@ -134,7 +152,18 @@ def parse_number(x: Any) -> Any:
 
 
 def clean_value(x: Any, empty_values: Sequence[str] = ("", "n/a", "na", "-")) -> Any:
-    # Converts a cell to a JSON-friendly Python value, empty cells become None
+    """Converts a cell to a JSON-friendly Python value.
+
+    Whitespace is collapsed, numeric strings become numbers, dates become ISO strings.
+
+    Args:
+        x (Any): Cell value.
+        empty_values (Sequence[str], optional): Lowercase strings which mean an empty cell.
+
+    Returns:
+        The cleaned value, None for empty cells.
+    """
+
     if x is None or (not isinstance(x, (str, list, tuple)) and pd.isnull(x)):
         return None
     if isinstance(x, str):
@@ -149,6 +178,51 @@ def clean_value(x: Any, empty_values: Sequence[str] = ("", "n/a", "na", "-")) ->
     if isinstance(x, float) and x.is_integer():
         return int(x)
     return x
+
+
+def to_str(x: Any) -> Any:
+    """Converts numbers to strings, such as material designations read from Excel as numbers.
+
+    Args:
+        x (Any): Value.
+
+    Returns:
+        String for numbers, "???" for datetimes, otherwise the unchanged value.
+    """
+
+    if isinstance(x, numbers.Number):
+        return str(x)
+    if isinstance(x, datetime.datetime):
+        return "???"
+    return x
+
+
+def normalize_value(x: Any) -> Any:
+    """Normalizes unicode and whitespace of a string.
+
+    Args:
+        x (Any): Value.
+
+    Returns:
+        Normalized string, other values are returned unchanged.
+    """
+
+    if not isinstance(x, str):
+        return x
+
+    # Normalize unicode (handles weird composed characters)
+    x = unicodedata.normalize("NFKC", x)
+
+    # Replace non-breaking spaces and similar with normal space
+    x = x.replace("\xa0", " ")
+
+    # Remove zero-width and control characters
+    x = re.sub(r"[\u200B-\u200D\uFEFF]", "", x)
+
+    # Collapse all whitespace to single spaces
+    x = re.sub(r"\s+", " ", x)
+
+    return x.strip()
 
 
 def to_lower(x: np.ndarray | Sequence[str]) -> np.ndarray:

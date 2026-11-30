@@ -13,7 +13,11 @@ markdown_extensions:
   - attr_list
   - admonition
   - pymdownx.details
-  - pymdownx.superfences
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
   - pymdownx.tabbed:
       alternate_style: true
 
@@ -21,11 +25,12 @@ nav:
   - Úvod: index.md
   - Instalace: installation.md
   - Rychlý start: quickstart.md
-  - Vlastní data:
-    - Konfigurace a vstupní data: configuration.md
-    - Spuštění crawleru: running.md
-    - Výstupy: outputs.md
+  - Složitější příklad: company456.md
+  - Výstupy: outputs.md
+  - Nová firma:
+    - Přehled: company_overview.md
+    - Architektura: architecture.md
+    - Implementace: implementation.md
+    - Krok za krokem: company_steps.md
   - Další:
-    - COMTES: comtes.md
-    - Nová implementace: development.md
     - Řešení problémů: troubleshooting.md

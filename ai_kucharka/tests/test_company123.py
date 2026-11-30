@@ -50,8 +50,8 @@ def test_extract_information(order_name: str, tmp_path) -> None:
     assert len(data.files) == 1
     assert set(data.info) == set(ATTRIBUTES)
     for attribute, value in EXPECTED[order_name].items():
-        assert [x.value for x in data.info[attribute]] == [value]
-        assert all(os.path.basename(x.source).startswith("Zakazka2026") for x in data.info[attribute])
+        assert [x["value"] for x in data.info[attribute]] == [value]
+        assert all(os.path.basename(x["source"]).startswith("Zakazka2026") for x in data.info[attribute])
     data.close_files()
 
 
