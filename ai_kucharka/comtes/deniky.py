@@ -132,3 +132,9 @@ class DenikyData(Data):
             return
         data["order"] = self.order_name
         self.deniky.append(data)
+
+    def results_to_json(self) -> list[dict[str, Any]]:
+        return self.deniky
+
+    def results_from_json(self, results: list[dict[str, Any]]) -> None:
+        self.deniky = results

@@ -29,7 +29,7 @@ os.makedirs(args.root_output, exist_ok=True)
 order_names = args.orders if args.orders else sorted(x for x in os.listdir(args.root_input) if os.path.isdir(f"{args.root_input}/{x}"))
 
 for order_name in tqdm(order_names):
-    result_name = f"{args.root_output}/{order_name}.pkl"
+    result_name = f"{args.root_output}/{order_name}.json"
     if os.path.exists(result_name) and not args.overwrite:
         continue
     data = DenikyData(f"{args.root_input}/{order_name}", order_name, logger)

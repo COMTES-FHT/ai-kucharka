@@ -199,7 +199,7 @@ def load_material_conversion(path: str | None = None) -> pd.DataFrame:
 
 def process_files(root: str) -> tuple[pd.DataFrame, pd.DataFrame]:
     file_names = os.listdir(root)
-    file_names = [x for x in file_names if x.endswith(".pkl")]
+    file_names = [x for x in file_names if x.endswith(".json")]
     results = []
     values_tests_all = pd.DataFrame()
     for file_name in file_names:

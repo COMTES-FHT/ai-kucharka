@@ -1,5 +1,6 @@
 from __future__ import annotations
 
+import json
 import logging
 from typing import Any
 
@@ -695,8 +696,6 @@ class CPFData(Data):
         self.cpf: list[dict] = []
 
     def save_json(self, path: str) -> None:
-        import json
-
         with open(path, "w", encoding="utf-8") as f:
             json.dump(
                 self.cpf,
@@ -715,3 +714,9 @@ class CPFData(Data):
     ) -> None:
         assert isinstance(file, CPFWordFile)
         self.cpf.append(file.get_cpf_data())
+
+    def results_to_json(self) -> list[dict]:
+        return self.cpf
+
+    def results_from_json(self, results: list[dict]) -> None:
+        self.cpf = results

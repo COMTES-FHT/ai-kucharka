@@ -58,7 +58,7 @@ for order_name in tqdm(order_names):
     if order_name in orders_skip:
         continue
     root = f"{root_input}/{order_name}"
-    result_name = f"{root_output}/{order_name}.pkl"
+    result_name = f"{root_output}/{order_name}.json"
     if os.path.exists(result_name) and not overwrite:
         data = DataClass.load(result_name, logger)
     else:
