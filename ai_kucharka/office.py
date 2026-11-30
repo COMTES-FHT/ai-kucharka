@@ -37,6 +37,7 @@ class MSOffice:
         self.excel.Quit()
 
     def convert_file(self, input_path: str, output_path: str) -> None:
+        input_path = os.path.abspath(input_path)
         output_path = os.path.abspath(output_path)
 
         _, ext = os.path.splitext(input_path.lower())
