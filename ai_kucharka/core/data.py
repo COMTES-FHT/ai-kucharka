@@ -32,6 +32,12 @@ TData = TypeVar("TData", bound="Data")
 
 
 class Info(TypedDict):
+    """One extracted value together with the document it was found in.
+
+    It is a plain dictionary, so it can be saved to JSON without any conversion.
+    Create it as `Info(value=x, source=file.name)`.
+    """
+
     value: Any
     source: str
 
@@ -51,9 +57,17 @@ class Table:
         self.table_lower = to_lower(collapse_whitespace(self.table))
 
     def find_values_next_to_labels(self, keywords: Sequence[str], adjacent: bool = True) -> list[str]:
-        # adjacent=True: value is the cell right of the keyword
-        # adjacent=False: value is the first cell right of the keyword which is not NaN (empty Excel cells are NaN)
-        # Empty values are not returned
+        """Finds values in cells to the right of cells containing a keyword.
+
+        Args:
+            keywords (Sequence[str]): Lowercase labels to look for.
+            adjacent (bool, optional): If true, the value is the cell right of the label.
+                If false, it is the first non-empty cell right of the label (empty Excel cells are NaN).
+
+        Returns:
+            List of found values, empty values are not returned.
+        """
+
         idx = np.isin(self.table_lower, keywords)
         ii, jj = np.where(idx)
         info = []
@@ -68,7 +82,17 @@ class Table:
         return info
 
     def find_rows(self, columns: Sequence[str | tuple[str, ...]], header_row: int, skip_rows: int = 0) -> pd.DataFrame | None:
-        # Columns are found in the header row, skip_rows rows below it are skipped (such as units); a tuple lists alternative column names
+        """Extracts selected columns from a table with a header in a known row.
+
+        Args:
+            columns (Sequence[str | tuple[str, ...]]): Column names; a tuple lists alternative names of one column.
+            header_row (int): Index of the header row.
+            skip_rows (int, optional): Number of rows below the header to skip (such as units).
+
+        Returns:
+            Rows with a non-empty first column, or None if some column was not found.
+        """
+
         if header_row >= len(self.table):
             return None
         idx = self._find_columns(header_row, columns)
@@ -78,8 +102,18 @@ class Table:
         return pd.DataFrame(rows, columns=self.table[header_row, idx])
 
     def find_block(self, anchors: Sequence[str]) -> pd.DataFrame | None:
-        # Block starts at the first anchor cell and continues down until the first empty cell in the anchor column
-        # Columns span from the anchor column to the last non-empty column of the block; no header is assumed
+        """Finds a rectangular block of cells starting at an anchor cell.
+
+        The block starts at the first cell containing an anchor and continues down until the first empty cell
+        in the anchor column. Columns span from the anchor column to the last non-empty column of the block.
+
+        Args:
+            anchors (Sequence[str]): Lowercase labels which start the block.
+
+        Returns:
+            The block without any header, or None if no anchor was found.
+        """
+
         ii, jj = np.where(np.isin(self.table_lower, anchors))
         if len(ii) == 0:
             return None
@@ -122,7 +156,8 @@ class File(ABC):
 
     @property
     def tables(self) -> list[Table]:
-        # Tables are loaded only once and only when needed
+        """All tables of the file, loaded only once and only when needed."""
+
         if self._tables is None:
             self._tables = self._load_tables()
         return self._tables
@@ -132,6 +167,19 @@ class File(ABC):
         pass
 
     def find_values_next_to_labels(self, keywords: Sequence[str], adjacent: bool = True) -> list[str]:
+        """Finds values in cells to the right of cells containing a label in all tables of the file.
+
+        Labels are compared case-insensitively and with normalized whitespace.
+
+        Args:
+            keywords (Sequence[str]): Labels to look for.
+            adjacent (bool, optional): If true, the value is the cell right of the label.
+                If false, it is the first non-empty cell right of the label.
+
+        Returns:
+            List of found values from all tables.
+        """
+
         keywords_lower = to_lower(collapse_whitespace(remove_whiteshape(keywords)))
         info = []
         for table in self.tables:
@@ -139,13 +187,32 @@ class File(ABC):
         return info
 
     def find_blocks(self, anchors: Sequence[str]) -> list[pd.DataFrame]:
+        """Finds a block of cells starting at an anchor in each table of the file, see `Table.find_block`.
+
+        Args:
+            anchors (Sequence[str]): Labels which start the block.
+
+        Returns:
+            List of found blocks, at most one per table.
+        """
+
         anchors_lower = to_lower(collapse_whitespace(remove_whiteshape(anchors)))
         blocks = [table.find_block(anchors_lower) for table in self.tables]
         return [block for block in blocks if block is not None]
 
     def find_labelled_block(self, labels: Mapping[str, Sequence[str]]) -> dict[str, Any]:
-        # Block of "label | value" rows anchored at the labels of the first key; rows are mapped to keys by labels
-        # Unknown labels are kept as they are, empty values are dropped
+        """Reads a block of "label | value" rows.
+
+        The block starts at a label of the first key and continues down until the first empty row.
+        Each row is mapped to a key whose labels contain the row label.
+
+        Args:
+            labels (Mapping[str, Sequence[str]]): Keys with lists of alternative labels.
+
+        Returns:
+            Dictionary of values. Unknown labels are kept as they are, empty values are dropped.
+        """
+
         labels_lower = {key: to_lower(collapse_whitespace(remove_whiteshape(values))) for key, values in labels.items()}
         blocks = self.find_blocks(next(iter(labels.values())))
         result = {}
@@ -162,8 +229,18 @@ class File(ABC):
         return result
 
     def find_labelled_table(self, columns: Mapping[str, Sequence[str]]) -> list[dict[str, Any]]:
-        # Tables whose header row starts with the labels of the first key; columns are mapped to keys by labels
-        # Unknown columns are kept as they are, empty cells become None
+        """Reads tables whose header row starts with a label of the first key.
+
+        Each column is mapped to a key whose labels contain the column name. The table continues down
+        until the first empty cell in the first column.
+
+        Args:
+            columns (Mapping[str, Sequence[str]]): Keys with lists of alternative column names.
+
+        Returns:
+            List of rows as dictionaries. Unknown columns are kept as they are, empty cells become None.
+        """
+
         columns_lower = {key: to_lower(collapse_whitespace(remove_whiteshape(values))) for key, values in columns.items()}
         blocks = self.find_blocks(next(iter(columns.values())))
         rows = []
@@ -179,6 +256,12 @@ class File(ABC):
         return rows
 
     def find_rows(self, *args, **kwargs) -> list[pd.DataFrame]:
+        """Extracts selected columns from all tables of the file, see `Table.find_rows`.
+
+        Returns:
+            List of found tables, at most one per table of the file.
+        """
+
         dfs = []
         for table in self.tables:
             df = table.find_rows(*args, **kwargs)
@@ -197,12 +280,23 @@ class WordFile(File):
             self.file = None
 
     def get_paragraphs(self) -> list[str]:
+        """Returns the text of all non-empty paragraphs outside tables."""
+
         if self.file is None:
             return []
         return [paragraph.text.strip() for paragraph in self.file.paragraphs if paragraph.text.strip()]
 
     def find_labelled_paragraphs(self, labels: dict[str, Sequence[str]], separator: str = ":") -> list[tuple[str, str]]:
-        # Paragraphs "label: value" in document order as (key, value) for labels matching labels[key]
+        """Reads paragraphs of the form "label: value".
+
+        Args:
+            labels (dict[str, Sequence[str]]): Keys with lists of alternative labels.
+            separator (str, optional): Separator between the label and the value.
+
+        Returns:
+            List of (key, value) pairs in document order. Paragraphs with unknown labels are skipped.
+        """
+
         labels_lower = {key: to_lower(collapse_whitespace(remove_whiteshape(values))) for key, values in labels.items()}
         result = []
         for text in self.get_paragraphs():
@@ -308,6 +402,12 @@ class ExcelFile(File):
 
 
 class Data(ABC):
+    """Base class for information extracted from one order.
+
+    A company implementation sets `excel_file_cls` and `word_file_cls`, implements `extract_file_information`
+    and optionally overrides `use_file` and `postprocess_information`. Results are stored in `self.info`.
+    """
+
     excel_file_cls: ClassVar[type[ExcelFile]]
     word_file_cls: ClassVar[type[WordFile]]
     # If False, only results_to_json() is saved, without root, file names and metadata
@@ -332,6 +432,14 @@ class Data(ABC):
         return len(self.metadata)
 
     def extract_files(self, **kwargs) -> None:
+        """Finds all Word and Excel files of the order and opens them.
+
+        Old formats (.doc, .xls) are converted to new ones first.
+
+        Args:
+            **kwargs: Passed to `convert_office_file`, such as `output_dir` and `office`.
+        """
+
         original_names, converted_names = find_excel_files(self.root, **kwargs)
         metadata1 = pd.DataFrame(
             {
@@ -359,9 +467,20 @@ class Data(ABC):
         self.metadata = pd.concat((metadata1, metadata2)).reset_index(drop=True)
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
+        """Decides whether information is extracted from a file. All files are used by default.
+
+        Args:
+            file (ExcelFile | WordFile): The file.
+
+        Returns:
+            True if the file should be used.
+        """
+
         return True
 
     def extract_information(self) -> None:
+        """Extracts information from all used files and postprocesses it."""
+
         for file in self.files:
             if self.use_file(file):
                 self.extract_file_information(file)
@@ -369,15 +488,33 @@ class Data(ABC):
 
     @abstractmethod
     def extract_file_information(self, file: ExcelFile | WordFile) -> None:
-        """Extract company-specific information from one file."""
+        """Extracts company-specific information from one file and stores it in `self.info`.
+
+        Args:
+            file (ExcelFile | WordFile): The file.
+        """
 
     def postprocess_information(self) -> None:
+        """Processes information after all files were used, such as removing duplicates. Does nothing by default."""
+
         pass
 
     def results_to_json(self) -> Any:
+        """Converts `self.info` to values which can be saved to JSON. Override if `self.info` contains other objects.
+
+        Returns:
+            JSON-friendly results.
+        """
+
         return self.info
 
     def results_from_json(self, results: Any) -> None:
+        """Restores `self.info` from saved results. Override together with `results_to_json`.
+
+        Args:
+            results (Any): Results loaded from JSON.
+        """
+
         self.info = results
 
     def to_json(self) -> dict[str, Any]:
@@ -404,6 +541,16 @@ class Data(ABC):
 
     @classmethod
     def load(cls: type[TData], path: str, logger: logging.Logger | None = None) -> TData:
+        """Loads results saved by `save`. Files are not opened again.
+
+        Args:
+            path (str): Path to the JSON file.
+            logger (logging.Logger | None, optional): Logger, a silent one is used if None.
+
+        Returns:
+            The loaded object.
+        """
+
         with open(path, encoding="utf-8") as f:
             obj = json.load(f)
         if cls.save_envelope:
@@ -416,6 +563,14 @@ class Data(ABC):
         return data
 
     def save(self, path: str) -> None:
+        """Saves results to a JSON file.
+
+        With `save_envelope = True`, the order name, file names and metadata are saved as well.
+
+        Args:
+            path (str): Path to the JSON file.
+        """
+
         if self.save_envelope:
             obj = self.to_json()
         else:

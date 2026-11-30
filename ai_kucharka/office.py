@@ -76,6 +76,20 @@ def convert_office_file(
     output_file_name: str | None = None,
     office: MSOffice | None = None,
 ) -> str:
+    """Converts an old .doc or .xls file to .docx or .xlsx.
+
+    LibreOffice is used on Linux and Mac, MS Office on Windows. The conversion is skipped
+    if the converted file exists and is newer than the original.
+
+    Args:
+        input_path (str): Path to the .doc or .xls file.
+        output_dir (str | None, optional): Folder for the converted file, the folder of the original if None.
+        output_file_name (str | None, optional): Name of the converted file, a hash of the input path if None.
+        office (MSOffice | None, optional): MS Office instance, required on Windows.
+
+    Returns:
+        Path to the converted file.
+    """
 
     basename = os.path.basename(input_path)
     name, ext = os.path.splitext(basename)
