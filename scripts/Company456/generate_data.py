@@ -138,13 +138,12 @@ def order_103(folder: str) -> None:
     write_order(f"{folder}/Dokumenty/Objednavka.docx", "Objednávka zkoušek", items, "Termín bude upřesněn.")
     labels = ["Číslo protokolu", "Revize", "Materiál:", "Norma", "Teplota zkoušky  [°C]", "Datum zkoušky"]
     columns = ["Vzorek", "Rp0,2 [MPa]", "Rm  [MPa]", "A [%]"]
-    os.makedirs(f"{folder}/Archiv")
     header = list(zip(labels, ["P-2025-103", 1, "C45+N", "ČSN EN ISO 6892-1", 23, "14.05.2025"]))
     rows = [["103-1", "0", "0", "0"], ["103-2", "0", "0", "0"], ["103-3", "0", "0", "0"]]
-    write_protocol_word(f"{folder}/Archiv/Protokol.docx", "Protokol o zkoušce tahem", header, columns, rows, "Vzorek 103-2 přetržen mimo měřenou délku.")
+    write_protocol_word(f"{folder}/Protokol_rev1.docx", "Protokol o zkoušce tahem", header, columns, rows, "Vzorek 103-2 přetržen mimo měřenou délku.")
     header = list(zip(labels, ["P-2025-103", 2, "C45+N", "ČSN EN ISO 6892-1", 23, "14.05.2025"]))
     rows = [["103-1", "365", "642,5", "21,3"], ["103-2", "358", "638", "-"], ["103-3", "371", "651", "20,8"]]
-    write_protocol_word(f"{folder}/Protokol.docx", "Protokol o zkoušce tahem", header, columns, rows, "Vzorek 103-2 přetržen mimo měřenou délku. Revize 2: doplněny výsledky zkoušky.")
+    write_protocol_word(f"{folder}/Protokol_rev2.docx", "Protokol o zkoušce tahem", header, columns, rows, "Vzorek 103-2 přetržen mimo měřenou délku. Revize 2: doplněny výsledky zkoušky.")
 
 
 def main() -> None:
