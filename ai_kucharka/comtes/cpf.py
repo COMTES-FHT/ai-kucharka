@@ -688,9 +688,6 @@ class CPFWordFile(WordFile):
 
         customer_requirements = self.get_cpf_customer_requirements()
 
-        print("### CUSTOMER REQUIREMENTS ###")
-        print(customer_requirements)
-
         for key, value in self.find_labelled_paragraphs(method_labels):
 
             if key == "name":
@@ -714,10 +711,9 @@ class CPFWordFile(WordFile):
 
                         requirement = customer_requirements.get(series)
 
-                        print(
-                            f"METHOD={value!r} | "
-                            f"SERIES={series!r} | "
-                            f"REQUIREMENT={requirement!r}"
+                        self.logger.debug(
+                            "Method matched to test series",
+                            extra={"file": self.name, "method": value, "series": series, "requirement": requirement},
                         )
 
                         if requirement:
@@ -738,8 +734,6 @@ class CPFWordFile(WordFile):
         current_series = None
 
         paragraphs = self.file.element.body.xpath(".//w:p")
-
-        print("\n========== CUSTOMER REQUIREMENTS DEBUG ==========")
 
         for paragraph in paragraphs:
 
@@ -768,9 +762,9 @@ class CPFWordFile(WordFile):
                         detected_series = series
                         current_series = series
 
-                        print(
-                            f"SERIES FOUND: {series}"
-                            f" | TEXT: {text}"
+                        self.logger.debug(
+                            "Test series found",
+                            extra={"file": self.name, "series": series, "text": text},
                         )
 
                         break
@@ -789,10 +783,9 @@ class CPFWordFile(WordFile):
                     value = text[len(label):].strip()
                     value = value.lstrip(" :\u00a0")
 
-                    print(
-                        f"REQUIREMENT FOUND"
-                        f" | CURRENT SERIES: {current_series}"
-                        f" | VALUE: {value}"
+                    self.logger.debug(
+                        "Customer requirement found",
+                        extra={"file": self.name, "series": current_series, "value": value},
                     )
 
                     if value and current_series:
@@ -801,10 +794,10 @@ class CPFWordFile(WordFile):
 
                     break
 
-        print("FINAL REQUIREMENTS:")
-        print(requirements)
-
-        print("=================================================\n")
+        self.logger.debug(
+            "Customer requirements",
+            extra={"file": self.name, "requirements": requirements},
+        )
 
         return requirements
 
