@@ -2,13 +2,12 @@ from __future__ import annotations
 
 import logging
 import os
-from dataclasses import asdict
 from typing import Any
 
 import numpy as np
 import pandas as pd
 
-from ..core.data import Data, ExcelFile, File, InfoComposition, InfoStr, TypeComposition, TypeTest, WordFile
+from ..core.data import Data, ExcelFile, File, Info, TypeComposition, TypeTest, WordFile
 from ..utils import most_matching_leading_characters, remove_whiteshape
 
 keyword_specimen = ["Vzorek", "Vzorky", "Specimen"]
@@ -161,18 +160,18 @@ class ComtesData(Data):
     ) -> None:
         super().__init__(root, order_name, logger)
         self.tests: list[TypeTest] = []
-        self.material: list[InfoStr] = []
-        self.order: list[InfoStr] = []
-        self.customer: list[InfoStr] = []
-        self.composition: list[InfoComposition] = []
+        self.material: list[Info] = []
+        self.order: list[Info] = []
+        self.customer: list[Info] = []
+        self.composition: list[Info] = []
         self.values_tests: pd.DataFrame = pd.DataFrame()
 
     def extract_file_information(self, file: ExcelFile | WordFile) -> None:
         assert isinstance(file, ComtesExcelFile | ComtesWordFile)
-        self.material = self.material + [InfoStr(x, file.name) for x in file.get_material()]
-        self.order = self.order + [InfoStr(x, file.name) for x in file.get_order()]
-        self.customer = self.customer + [InfoStr(x, file.name) for x in file.get_customer()]
-        self.composition = self.composition + [InfoComposition(x, file.name) for x in file.get_composition()]
+        self.material = self.material + [Info(value=x, source=file.name) for x in file.get_material()]
+        self.order = self.order + [Info(value=x, source=file.name) for x in file.get_order()]
+        self.customer = self.customer + [Info(value=x, source=file.name) for x in file.get_customer()]
+        self.composition = self.composition + [Info(value=x, source=file.name) for x in file.get_composition()]
 
     def use_file(self, file: ExcelFile | WordFile) -> bool:
         return not isinstance(file, ComtesExcelFile) or file.is_paper()
@@ -181,27 +180,23 @@ class ComtesData(Data):
         values_tests = self.values_tests
         values_tests = values_tests.loc[:, values_tests.columns.notna()]
         values_tests = values_tests.astype(object).where(values_tests.notna(), None)
-        if "Specimen" in values_tests.columns:
-            values_tests["Specimen"] = values_tests["Specimen"].apply(lambda x: asdict(x) if isinstance(x, InfoStr) else x)
         return {
             "tests": [list(test) for test in self.tests],
-            "material": [asdict(x) for x in self.material],
-            "order": [asdict(x) for x in self.order],
-            "customer": [asdict(x) for x in self.customer],
-            "composition": [asdict(x) for x in self.composition],
+            "material": self.material,
+            "order": self.order,
+            "customer": self.customer,
+            "composition": self.composition,
             "values_tests": values_tests.to_dict(orient="split", index=False),
         }
 
     def results_from_json(self, results: dict[str, Any]) -> None:
         self.tests = [tuple(test) for test in results["tests"]]
-        self.material = [InfoStr(**x) for x in results["material"]]
-        self.order = [InfoStr(**x) for x in results["order"]]
-        self.customer = [InfoStr(**x) for x in results["customer"]]
-        self.composition = [InfoComposition([tuple(y) for y in x["value"]], x["source"]) for x in results["composition"]]
+        self.material = results["material"]
+        self.order = results["order"]
+        self.customer = results["customer"]
+        self.composition = results["composition"]
         values_tests = results["values_tests"]
         self.values_tests = pd.DataFrame(values_tests["data"], columns=values_tests["columns"])
-        if "Specimen" in self.values_tests.columns:
-            self.values_tests["Specimen"] = self.values_tests["Specimen"].apply(lambda x: InfoStr(**x) if isinstance(x, dict) else x)
 
     def postprocess_information(self) -> None:
         self.tests = [self._get_info_from_paper(file) for file in self.files]
@@ -274,7 +269,7 @@ class ComtesData(Data):
                 values_test = pd.DataFrame([values], columns=headers)
                 values_test = values_test.loc[:, ~values_test.columns.duplicated()]
                 specimen = str(values_test.loc[0, "Specimen"])
-                values_test["Specimen"] = InfoStr(specimen, file_results.name)
+                values_test["Specimen"] = [Info(value=specimen, source=file_results.name)]
                 self.values_tests = pd.concat((self.values_tests, values_test))
         self.values_tests = self.values_tests.reset_index(drop=True)
 

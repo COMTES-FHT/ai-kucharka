@@ -6,18 +6,18 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from .data import InfoStr
+from .data import Info
 
 
-def apply_conversion(xs: Sequence[InfoStr], conversion: dict[str, Any], check_lower: bool = False) -> list[InfoStr]:
+def apply_conversion(xs: Sequence[Info], conversion: dict[str, Any], check_lower: bool = False) -> list[Info]:
 
     output = []
     for x in xs:
-        x_test = x.value.lower() if check_lower else x.value
+        x_test = x["value"].lower() if check_lower else x["value"]
         if x_test in conversion.keys():
-            output.append(InfoStr(conversion[x_test], x.source))
+            output.append(Info(value=conversion[x_test], source=x["source"]))
         elif x_test in conversion.values():
-            output.append(InfoStr(x_test, x.source))
+            output.append(Info(value=x_test, source=x["source"]))
     return output
 
 
@@ -63,18 +63,18 @@ def find_images(root: str, img_extensions: tuple[str, ...] = (".png", ".jpg", ".
     return pd.DataFrame(data)
 
 
-def remove_nonunique(infos: list[InfoStr]) -> list[InfoStr]:
+def remove_nonunique(infos: list[Info]) -> list[Info]:
     unique = {}
     for info in infos:
-        if info.value not in unique:
-            unique[info.value] = info
+        if info["value"] not in unique:
+            unique[info["value"]] = info
     return list(unique.values())
 
 
-def remove_strings(infos: list[InfoStr], ignore_str: set[str] = set()) -> list[InfoStr]:
+def remove_strings(infos: list[Info], ignore_str: set[str] = set()) -> list[Info]:
     unique = {}
     for info in infos:
-        x_lower = info.value.lower()
+        x_lower = info["value"].lower()
         if x_lower not in unique and x_lower not in ignore_str:
             unique[x_lower] = info
 

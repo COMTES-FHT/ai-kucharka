@@ -2,14 +2,10 @@ from __future__ import annotations
 
 import json
 import logging
-import numbers
 import os
-import re
-import unicodedata
 from abc import ABC, abstractmethod
 from collections.abc import Mapping, Sequence
-from dataclasses import dataclass
-from typing import Any, ClassVar, TypeVar, cast
+from typing import Any, ClassVar, TypedDict, TypeVar, cast
 
 import numpy as np
 import pandas as pd
@@ -35,52 +31,8 @@ TypeTest = tuple[list[Any], str, str]
 TData = TypeVar("TData", bound="Data")
 
 
-@dataclass
-class Info:
+class Info(TypedDict):
     value: Any
-    source: str
-
-    def fix_path(self) -> None:
-        self.source = self.source.replace(os.path.sep, "/")
-
-
-@dataclass
-class InfoStr(Info):
-    value: str
-    source: str
-
-    def normalize_value(self) -> None:
-        x = self.value
-        if not isinstance(x, str):
-            return x
-
-        # Normalize unicode (handles weird composed characters)
-        x = unicodedata.normalize("NFKC", x)
-
-        # Replace non-breaking spaces and similar with normal space
-        x = x.replace("\xa0", " ")
-
-        # Remove zero-width and control characters
-        x = re.sub(r"[\u200B-\u200D\uFEFF]", "", x)
-
-        # Collapse all whitespace to single spaces
-        x = re.sub(r"\s+", " ", x)
-
-        self.value = x.strip()
-
-    def to_str(self) -> None:
-        if isinstance(self.value, numbers.Number):
-            self.value = str(self.value)
-        # TODO: should not be here
-        import datetime
-
-        if isinstance(self.value, datetime.datetime):
-            self.value = "???"
-
-
-@dataclass
-class InfoComposition(Info):
-    value: TypeComposition
     source: str
 
 

@@ -1,7 +1,9 @@
 import datetime
 import logging
+import numbers
 import os
 import re
+import unicodedata
 import warnings
 from collections.abc import Sequence
 from typing import Any
@@ -149,6 +151,33 @@ def clean_value(x: Any, empty_values: Sequence[str] = ("", "n/a", "na", "-")) ->
     if isinstance(x, float) and x.is_integer():
         return int(x)
     return x
+
+
+def to_str(x: Any) -> Any:
+    if isinstance(x, numbers.Number):
+        return str(x)
+    if isinstance(x, datetime.datetime):
+        return "???"
+    return x
+
+
+def normalize_value(x: Any) -> Any:
+    if not isinstance(x, str):
+        return x
+
+    # Normalize unicode (handles weird composed characters)
+    x = unicodedata.normalize("NFKC", x)
+
+    # Replace non-breaking spaces and similar with normal space
+    x = x.replace("\xa0", " ")
+
+    # Remove zero-width and control characters
+    x = re.sub(r"[\u200B-\u200D\uFEFF]", "", x)
+
+    # Collapse all whitespace to single spaces
+    x = re.sub(r"\s+", " ", x)
+
+    return x.strip()
 
 
 def to_lower(x: np.ndarray | Sequence[str]) -> np.ndarray:

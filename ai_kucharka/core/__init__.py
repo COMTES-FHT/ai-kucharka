@@ -11,8 +11,6 @@ from .data import (
     ExcelFile,
     File,
     Info,
-    InfoComposition,
-    InfoStr,
     Table,
     TypeComposition,
     TypeTest,
