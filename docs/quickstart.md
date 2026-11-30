@@ -31,17 +31,12 @@ Každý soubor obsahuje informace nalezené v dokumentech zakázky (číslo zak�
 
 ## Analýza výsledků
 
-Výsledky lze zobrazit v přehledné tabulce a uložit do Excelu notebookem `scripts/Company123/analysis.ipynb`. Ve stejném terminálu nainstalujte Jupyter a otevřete notebook:
+Výsledky lze zobrazit v přehledné tabulce a uložit do Excelu notebookem `scripts/Company123/analysis.ipynb`. Ve stejném terminálu otevřete notebook:
 
 ```
-uv pip install jupyter
 jupyter notebook scripts/Company123
 ```
 
 V prohlížeči otevřete `analysis.ipynb` a spusťte všechny buňky (**Run → Run All Cells**). Notebook zobrazí tabulku s jedním řádkem pro každou zakázku a uloží ji do souboru `results.xlsx` ve složce notebooku. Podrobnosti jsou v části [Výstupy](outputs.md#analyza-vysledku).
 
 <!-- OBRÁZEK: Tabulka výsledků v analysis.ipynb -->
-
-## Další kroky
-
-Pro zpracování vlastních dokumentů pokračujte částí [Konfigurace a vstupní data](configuration.md).

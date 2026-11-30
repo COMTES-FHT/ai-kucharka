@@ -59,10 +59,9 @@ scripts/Company123/analysis.ipynb
 
 Notebook načte vytvořené `.json` soubory, zobrazí je v přehledné tabulce (jeden řádek pro každou zakázku) a uloží ji do Excelu `results.xlsx`. Lze jej použít jako vzor pro analýzu vlastních dat.
 
-Pro spuštění notebooku je potřeba nainstalovat Jupyter:
+Notebook se otevře příkazem:
 
 ```bash
-uv pip install jupyter
 jupyter notebook scripts/Company123
 ```
 

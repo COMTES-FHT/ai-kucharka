@@ -16,6 +16,7 @@ data/Company456/
 │   ├── Order.doc
 │   └── Test_report.xls
 └── ZAK103/
+    ├── Archiv/Protokol.docx
     ├── Dokumenty/Objednavka.docx
     └── Protokol.docx
 ```
@@ -24,7 +25,7 @@ data/Company456/
 |---------|------------|
 | `ZAK101` | Dokumenty ve vnořených složkách. Faktura obsahuje stejné popisky jako objednávka, ale jiné hodnoty, a proto se přeskakuje. |
 | `ZAK102` | Starší formáty `.doc` a `.xls` a dokumenty v angličtině (`Customer` místo `Zákazník`, `Tensile strength [MPa]` místo `Rm [MPa]`). |
-| `ZAK103` | Protokol ve Wordu místo Excelu, desetinná čárka (`642,5`), chybějící hodnota (`-`), nadbytečné mezery a dvojtečky v popiscích, chybějící termín dodání. |
+| `ZAK103` | Protokol ve Wordu místo Excelu ve dvou revizích; starší revize ve složce `Archiv` má místo výsledků samé nuly a použije se pouze novější. Dále desetinná čárka (`642,5`), chybějící hodnota (`-`), nadbytečné mezery a dvojtečky v popiscích a chybějící termín dodání. |
 
 !!! note "Starší formáty"
     Soubory `.doc` a `.xls` se před zpracováním převádí na `.docx` a `.xlsx`. Na Linuxu a Macu je k tomu potřeba [LibreOffice](https://www.libreoffice.org/), na Windows MS Office. Bez nich se zakázka `ZAK102` nezpracuje.
@@ -77,7 +78,6 @@ Pro každou zakázku vzniknou údaje z objednávky a seznam protokolů s výsled
 Notebook `scripts/Company456/analysis.ipynb` spojí údaje o zakázkách s výsledky zkoušek do tabulky s jedním řádkem pro každý vzorek, zobrazí chybějící hodnoty a průměrné výsledky podle materiálu a uloží tabulku do souboru `results.xlsx`. Sloupec `source` obsahuje odkazy, které otevřou zdrojový dokument.
 
 ```
-uv pip install jupyter
 jupyter notebook scripts/Company456
 ```
 
