@@ -41,21 +41,3 @@ Zpracování velkého množství zakázek může trvat dlouho. Crawler lze proto
     ```
 
 Výpis se ukládá do souborů `output.log` a `error.log`. Průběh zpracování (procenta) se zapisuje do `error.log`, takže tento soubor není prázdný ani při úspěšném běhu.
-
-## Průběh a kontrola
-
-Během spuštění se v terminálu zobrazují názvy právě zpracovávaných složek a celkový průběh.
-
-<!-- OBRÁZEK: Screenshot úspěšného spuštění crawleru -->
-
-*Příklad úspěšného spuštění crawleru. Hodnota `100 %` znamená, že byly zpracovány všechny nalezené položky.*
-
-Po dokončení zkontrolujte:
-
-- zda průběh dosáhl hodnoty `100 %`,
-- zda se v terminálu neobjevila chyba,
-- zda byly ve složce nastavené pomocí `root_output` vytvořeny očekávané `.json` soubory.
-
-Varování o problematických dokumentech se zapisují do souboru `log.jsonl`.
-
-Zakázky, pro které již výsledek existuje, se znovu nezpracovávají a použije se uložený výsledek. Pro nové zpracování nastavte v konfiguraci `overwrite = true`.

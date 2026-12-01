@@ -13,8 +13,6 @@ results/
     └── ZAK002.json
 ```
 
-<!-- OBRÁZEK: Složka results s vytvořenými .json soubory -->
-
 ## Formát `.json`
 
 `.json` je textový formát, který lze otevřít v libovolném editoru nebo načíst v dalších programech. Každý soubor obsahuje:
@@ -65,4 +63,4 @@ Notebook se otevře příkazem:
 jupyter notebook scripts/Company123
 ```
 
-<!-- OBRÁZEK: Screenshot otevřeného analysis.ipynb a zobrazených výsledků -->
+![Tabulka výsledků Company123](images/results123.png)

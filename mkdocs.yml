@@ -33,4 +33,5 @@ nav:
     - Implementace: implementation.md
     - Krok za krokem: company_steps.md
   - Další:
+    - Spuštění crawleru: running.md
     - Řešení problémů: troubleshooting.md
