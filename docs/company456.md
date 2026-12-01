@@ -81,4 +81,4 @@ Notebook `scripts/Company456/analysis.ipynb` spojí údaje o zakázkách s výsl
 jupyter notebook scripts/Company456
 ```
 
-<!-- OBRÁZEK: Tabulka výsledků v analysis.ipynb pro Company456 -->
+![Tabulka výsledků Company456](images/results456.png)

@@ -39,4 +39,4 @@ jupyter notebook scripts/Company123
 
 V prohlížeči otevřete `analysis.ipynb` a spusťte všechny buňky (**Run → Run All Cells**). Notebook zobrazí tabulku s jedním řádkem pro každou zakázku a uloží ji do souboru `results/Company123/results.xlsx`. Podrobnosti jsou v části [Výstupy](outputs.md#analyza-vysledku).
 
-<!-- OBRÁZEK: Tabulka výsledků v analysis.ipynb -->
+![Tabulka výsledků Company123](images/results123.png)
