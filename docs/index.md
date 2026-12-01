@@ -1,4 +1,4 @@
-![AI Kuchařka](images/banner.png)
+# ![AI Kuchařka](images/banner.png)
 
 ## Co je AI Kuchařka
 
