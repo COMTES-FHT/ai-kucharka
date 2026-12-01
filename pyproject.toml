@@ -7,6 +7,7 @@ name = "ai-kucharka"
 version = "1.0.0"
 authors = [
   { name="Lukáš Adam", email="lukas.adam.cr@gmail.com" },
+  { name="Patrik Mencl", email="patrik.mencl@comtesfht.cz" },
 ]
 maintainers = [
   { name="Lukáš Adam", email="lukas.adam.cr@gmail.com" },

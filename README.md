@@ -35,3 +35,13 @@ Výsledky lze zobrazit v tabulce notebookem `scripts/Company123/analysis.ipynb`.
 ## Dokumentace
 
 [Dokumentace](https://comtes-fht.github.io/ai-kucharka/) popisuje instalaci, ukázkový příklad, konfiguraci, spuštění na vlastních datech, formát výstupů a vytvoření nové implementace.
+
+## O projektu
+
+<img src="docs/images/COMTES-FHT_CMYK.png" alt="COMTES FHT" width="300">
+
+[COMTES FHT a.s.](https://www.comtesfht.cz) – soukromá výzkumná organizace zabývající se výzkumem a vývojem v oblasti kovových materiálů.
+
+- **Název projektu:** Vývoj implementační metodiky AI pro strojírenské SME („AI Kuchařka“)
+- **Číslo projektu:** 136RI00002
+- **Program:** Podpora realizace projektů naplňujících RIS3 strategii Plzeňského kraje
