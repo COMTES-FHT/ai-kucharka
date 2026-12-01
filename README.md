@@ -12,10 +12,33 @@
   <p align="center">AI Kuchařka je nástroj pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace, které ukládá do souborů <code>.json</code>. Zpracování lze přizpůsobit pro různé společnosti.</p>
   <a href="https://comtes-fht.github.io/ai-kucharka/">Dokumentace</a>
   ·
-  <a href="https://github.com/COMTES-FHT/ai-kucharka/issues/new?labels=bug">Nahlásit chybu</a>
+  <a href="https://comtes-fht.github.io/ai-kucharka/metodika.pdf">Metodika (PDF)</a>
   ·
   <a href="https://github.com/COMTES-FHT/ai-kucharka/issues/new?labels=enhancement">Navrhnout vylepšení</a>
 </div>
+
+## Příklad
+
+Vstupem jsou složky zakázek s dokumenty v různé struktuře, formátech i jazycích:
+
+```text
+data/Company456/
+├── ZAK101/
+│   ├── 01_Objednavka/Objednavka.docx
+│   ├── 02_Zkousky/Tah/Protokol_tah.xlsx
+│   └── 03_Fakturace/Faktura.docx        nepoužije se
+├── ZAK102/
+│   ├── Order.doc                        starší formát, anglicky
+│   └── Test_report.xls
+└── ZAK103/
+    ├── Dokumenty/Objednavka.docx
+    ├── Protokol_rev1.docx               nahrazeno revizí 2
+    └── Protokol_rev2.docx
+```
+
+Výsledkem je tabulka s jedním řádkem pro každý vzorek, kde údaje o zakázce i výsledky zkoušek mají odkaz na zdrojový dokument:
+
+![Výsledky Company456](docs/images/results456.png)
 
 ## Rychlý start
 
@@ -30,11 +53,7 @@ source .venv/bin/activate          # Windows: .venv\Scripts\activate
 ai-kucharka                        # ukázková data, výsledky v results/Company123
 ```
 
-Výsledky lze zobrazit v tabulce notebookem `scripts/Company123/analysis.ipynb`.
-
-## Dokumentace
-
-[Dokumentace](https://comtes-fht.github.io/ai-kucharka/) popisuje instalaci, ukázkový příklad, konfiguraci, spuštění na vlastních datech, formát výstupů a vytvoření nové implementace.
+Výsledky lze zobrazit v tabulce notebookem `scripts/Company123/analysis.ipynb`. Podrobný popis balíčku je v [dokumentaci](https://comtes-fht.github.io/ai-kucharka/), shrnutí projektu v [metodice (PDF)](https://comtes-fht.github.io/ai-kucharka/metodika.pdf).
 
 ## O projektu
 
