@@ -1,9 +1,21 @@
-# AI Kuchařka
+<p align="center">
+  <a href="https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml"><img src="https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml/badge.svg" alt="CI"></a>
+  <a href="https://comtes-fht.github.io/ai-kucharka/"><img src="https://img.shields.io/badge/docs-online-blue" alt="Dokumentace"></a>
+  <a href="https://github.com/COMTES-FHT/ai-kucharka/blob/main/LICENSE"><img src="https://img.shields.io/badge/license-MIT-green" alt="Licence"></a>
+</p>
 
-[![CI](https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml/badge.svg)](https://github.com/COMTES-FHT/ai-kucharka/actions/workflows/ci.yml)
-[![Docs](https://img.shields.io/badge/docs-online-blue)](https://comtes-fht.github.io/ai-kucharka/)
+<p align="center">
+<img src="docs/images/banner.png" alt="AI Kuchařka">
+</p>
 
-AI Kuchařka je nástroj pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace, které ukládá do souborů `.json`. Zpracování lze přizpůsobit pro různé společnosti.
+<div align="center">
+  <p align="center">AI Kuchařka je nástroj pro automatické zpracování dokumentů Word a Excel uložených ve složkách zakázek. Prochází jednotlivé zakázky, vyhledává podporované dokumenty a získává z nich předem definované informace, které ukládá do souborů <code>.json</code>. Zpracování lze přizpůsobit pro různé společnosti.</p>
+  <a href="https://comtes-fht.github.io/ai-kucharka/">Dokumentace</a>
+  ·
+  <a href="https://github.com/COMTES-FHT/ai-kucharka/issues/new?labels=bug">Nahlásit chybu</a>
+  ·
+  <a href="https://github.com/COMTES-FHT/ai-kucharka/issues/new?labels=enhancement">Navrhnout vylepšení</a>
+</div>
 
 ## Rychlý start
 
