@@ -1,0 +1,391 @@
+[
+  {
+    "source": "C:\\Users\\pmencl\\OneDrive - COMTES FHT a.s\\Plocha\\CPF\\ZAK2602031\\169_26_C\\APR2606014_CPF_EN.docx",
+    "header": {
+      "title": [
+        "CONNECTING ROD SHAFT"
+      ],
+      "order_number": [
+        "169/26/C"
+      ],
+      "test_code": [
+        "20772/1 – 20823/8"
+      ],
+      "heat_number": [
+        "497708, 497709"
+      ],
+      "drawing_number": [
+        "V-2V11B0468 rev.d"
+      ],
+      "report_number": [
+        "APR2606014"
+      ],
+      "appendices": [
+        "-"
+      ],
+      "order_received": [
+        "10. 06. 2026"
+      ],
+      "test_date": [
+        "16. 06. 2026"
+      ],
+      "report_date": [
+        "16. 06. 2026"
+      ],
+      "comtes_job_number": [
+        "ZAK2602031"
+      ],
+      "note": [
+        "PS 7653 519"
+      ],
+      "job_number": [
+        "75303122"
+      ],
+      "material": [
+        "42CrMo4"
+      ]
+    },
+    "methods": [
+      {
+        "name": "Impact bend test",
+        "test_series": "impact",
+        "customer_requirement": "KV = min 35 J",
+        "identification": "ČSN EN ISO 148-1"
+      },
+      {
+        "name": "Tensile test",
+        "test_series": "tensile",
+        "customer_requirement": "Rm = 800 – 950 MPa, Rp0.2 = min 580 MPa, A5 = min 14 %, Z = min 55 %",
+        "identification": "ČSN EN ISO 6892-1:2019 A224",
+        "specimen_type": "According to Annex D"
+      }
+    ],
+    "tests": {
+      "tensile": [
+        {
+          "Specimen": "20772_1_L",
+          "Temp.": "24",
+          "d0": "14,00",
+          "du": "8,62",
+          "l0": "70,00",
+          "lu": "83,18",
+          "rp0,2": "699",
+          "rm": "880",
+          "ag": "8,1",
+          "a": "19,0",
+          "z": "62"
+        },
+        {
+          "Specimen": "20780_2_L",
+          "Temp.": "24",
+          "d0": "13,99",
+          "du": "8,27",
+          "l0": "70,00",
+          "lu": "82,37",
+          "rp0,2": "723",
+          "rm": "894",
+          "ag": "7,6",
+          "a": "17,5",
+          "z": "65"
+        },
+        {
+          "Specimen": "20788_3_L",
+          "Temp.": "24",
+          "d0": "13,96",
+          "du": "8,32",
+          "l0": "70,00",
+          "lu": "82,50",
+          "rp0,2": "737",
+          "rm": "905",
+          "ag": "8,0",
+          "a": "18,0",
+          "z": "64"
+        },
+        {
+          "Specimen": "20796_4_L",
+          "Temp.": "24",
+          "d0": "14,02",
+          "du": "8,21",
+          "l0": "70,00",
+          "lu": "83,01",
+          "rp0,2": "708",
+          "rm": "871",
+          "ag": "8,5",
+          "a": "18,5",
+          "z": "66"
+        },
+        {
+          "Specimen": "20799_5_L",
+          "Temp.": "24",
+          "d0": "13,97",
+          "du": "8,13",
+          "l0": "70,00",
+          "lu": "83,35",
+          "rp0,2": "609",
+          "rm": "800",
+          "ag": "8,5",
+          "a": "19,0",
+          "z": "66"
+        },
+        {
+          "Specimen": "20807_6_L",
+          "Temp.": "24",
+          "d0": "13,98",
+          "du": "8,25",
+          "l0": "70,00",
+          "lu": "82,04",
+          "rp0,2": "648",
+          "rm": "839",
+          "ag": "7,7",
+          "a": "17,0",
+          "z": "65"
+        },
+        {
+          "Specimen": "20815_7_L",
+          "Temp.": "24",
+          "d0": "13,99",
+          "du": "8,11",
+          "l0": "70,00",
+          "lu": "84,04",
+          "rp0,2": "670",
+          "rm": "853",
+          "ag": "8,4",
+          "a": "20,0",
+          "z": "66"
+        },
+        {
+          "Specimen": "20823_8_L",
+          "Temp.": "24",
+          "d0": "14,01",
+          "du": "8,42",
+          "l0": "70,00",
+          "lu": "83,64",
+          "rp0,2": "730",
+          "rm": "888",
+          "ag": "8,7",
+          "a": "19,5",
+          "z": "64"
+        }
+      ],
+      "impact": [
+        {
+          "Specimen": "20772_1_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "71,7",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20772_1_2",
+          "B": "10,00",
+          "W": "9,99",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "71,0",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20772_1_3",
+          "B": "9,99",
+          "W": "9,98",
+          "Ligament": "7,98",
+          "Temp.": "24",
+          "KU2": "77,9",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20780_2_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "85,7",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20780_2_2",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "83,0",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20780_2_3",
+          "B": "9,99",
+          "W": "10,00",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "96,5",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20788_3_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "77,7",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20788_3_2",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "77,7",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20788_3_3",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "93,5",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20796_4_1",
+          "B": "10,01",
+          "W": "10,00",
+          "Ligament": "8,00",
+          "Temp.": "24",
+          "KU2": "100,7",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20796_4_2",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "101,1",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20796_4_3",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "105,6",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20799_5_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "67,8",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20799_5_2",
+          "B": "9,99",
+          "W": "10,00",
+          "Ligament": "8,03",
+          "Temp.": "24",
+          "KU2": "69,3",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20799_5_3",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,02",
+          "Temp.": "24",
+          "KU2": "89,0",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20807_6_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,03",
+          "Temp.": "24",
+          "KU2": "70,3",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20807_6_2",
+          "B": "9,99",
+          "W": "9,99",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "73,9",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20807_6_3",
+          "B": "9,99",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "83,0",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20815_7_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "68,3",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20815_7_2",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "88,8",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20815_7_3",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "79,5",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20823_8_1",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "106,2",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20823_8_2",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "110,1",
+          "Fracture": "Yes"
+        },
+        {
+          "Specimen": "20823_8_3",
+          "B": "10,00",
+          "W": "10,00",
+          "Ligament": "8,01",
+          "Temp.": "24",
+          "KU2": "112,2",
+          "Fracture": "Yes"
+        }
+      ],
+      "hardness": []
+    }
+  }
+]
