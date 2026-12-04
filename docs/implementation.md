@@ -27,7 +27,7 @@ class MojeFirmaData(Data):
 - `__init__` – volá `super().__init__` a připraví prázdnou strukturu `self.info`, do které se ukládají výsledky.
 - `extract_file_information` – jediná povinná metoda, volá se pro každý dokument zakázky.
 
-Uvnitř metod jsou k dispozici atributy `self.order_name` (název složky zakázky), `self.root` (cesta k ní) a `self.logger` (zápis do `log.jsonl`).
+Uvnitř metod jsou k dispozici atributy `self.order_name` (název složky zakázky), `self.root` (cesta k ní) a `self.logger` (zápis do [logu](outputs.md#log)).
 
 ## Struktura výsledků
 
@@ -312,7 +312,7 @@ def postprocess_information(self) -> None:
 
 ## Zápis do logu
 
-Problémy, které nemají zastavit zpracování, zapisujte do logu. Záznamy se ukládají do souboru `log.jsonl` a lze je později hromadně projít:
+Problémy, které nemají zastavit zpracování, zapisujte do logu. Záznamy se ukládají do souboru `logs/log_<datum>_<čas>.jsonl` (viz [Log](outputs.md#log)) a lze je později hromadně projít:
 
 ```python
 self.logger.warning("Protocol without results", extra={"file": file.name, "type": "no_results"})

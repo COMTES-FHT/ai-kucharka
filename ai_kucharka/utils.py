@@ -230,14 +230,21 @@ def to_lower(x: np.ndarray | Sequence[str]) -> np.ndarray:
     return np.vectorize(lambda y: y.lower() if isinstance(y, str) else y, otypes=[x_type])(x)
 
 
-def get_logger(path="log.jsonl", name="mylogger") -> logging.Logger:
+def get_logger(path: str | None = None, name: str = "mylogger", folder: str = "logs") -> logging.Logger:
     logger = logging.getLogger(name)
     logger.setLevel(logging.INFO)
 
     if logger.handlers:
         return logger
 
-    handler = logging.FileHandler(path, encoding="utf-8")
+    if path is None:
+        timestamp = datetime.datetime.now().strftime("%Y-%m-%d_%H-%M-%S")
+        path = os.path.join(folder, f"log_{timestamp}.jsonl")
+    folder_name = os.path.dirname(path)
+    if folder_name:
+        os.makedirs(folder_name, exist_ok=True)
+
+    handler = logging.FileHandler(path, mode="w", encoding="utf-8")
     formatter = jsonlogger.JsonFormatter()
 
     handler.setFormatter(formatter)

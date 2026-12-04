@@ -1,6 +1,7 @@
 /auxiliary/
 /results/
 log.jsonl
+/logs/
 configs/*.local.toml
 /ai_kucharka/comtes/resources/
 /.vscode/

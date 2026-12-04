@@ -47,6 +47,40 @@ from ai_kucharka.company123 import Company123Data
 data = Company123Data.load("results/Company123/ZAK001.json")
 ```
 
+## Log
+
+Problémy, které nezastaví zpracování (nečitelný soubor, nepovedený převod, chybějící tabulka, …), se zapisují do logu. Každé spuštění crawleru vytvoří nový soubor ve složce `logs`, pojmenovaný podle data a času spuštění:
+
+```text
+logs/
+├── log_2026-12-04_09-15-02.jsonl
+└── log_2026-12-04_14-40-37.jsonl
+```
+
+Logy předchozích spuštění se tedy nepřepisují ani nesměšují. Staré soubory lze kdykoliv smazat.
+
+Soubor je ve formátu `.jsonl`: každý řádek je jeden záznam ve formátu `.json`:
+
+```json
+{"message": "Unreadable file", "file": "data/Company123/ZAK001/Zakazka.docx", "type": "unreadable_file"}
+```
+
+- `message` – popis problému,
+- `type` – druh problému, slouží k seskupení záznamů,
+- `file` – dokument, kterého se záznam týká,
+- případně další pole podle implementace (např. `error`).
+
+Pro hromadné procházení se hodí načíst log do tabulky:
+
+```python
+import pandas as pd
+
+log = pd.read_json("logs/log_2026-12-04_14-40-37.jsonl", lines=True)
+log["type"].value_counts()
+```
+
+Pokud je zakázka již zpracovaná a `overwrite = false`, výsledek se pouze načte a do logu se pro ni nic nezapíše.
+
 ## Analýza výsledků
 
 Pro další práci s výsledky ukázkových dat slouží notebook:

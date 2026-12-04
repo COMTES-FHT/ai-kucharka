@@ -66,7 +66,7 @@ Zkontrolujte průběh crawleru v terminálu a cestu k výstupním datům `root_o
 root_output = "results/Company123"
 ```
 
-Ve výstupní složce by po úspěšném zpracování měly vzniknout odpovídající `.json` soubory. Varování k jednotlivým dokumentům jsou v souboru `log.jsonl`.
+Ve výstupní složce by po úspěšném zpracování měly vzniknout odpovídající `.json` soubory. Varování k jednotlivým dokumentům jsou v nejnovějším souboru ve složce `logs`, viz [Log](outputs.md#log).
 
 ### Data se nezpracovala znovu
 
@@ -91,7 +91,7 @@ Zkontrolujte hodnotu `data_class` v konfiguračním souboru.
 Soubory `.doc` a `.xls` se před zpracováním převádí na `.docx` a `.xlsx`.
 
 - **Linux, Mac**: převod provádí [LibreOffice](https://www.libreoffice.org/). Pokud není nainstalované, crawler skončí chybou `FileNotFoundError` s názvem `soffice`. Nainstalujte LibreOffice a spusťte crawler znovu.
-- **Windows**: převod provádí MS Office. Nepovedený převod se zapíše do `log.jsonl` jako `failed_conversion`.
+- **Windows**: převod provádí MS Office. Nepovedený převod se zapíše do [logu](outputs.md#log) jako `failed_conversion`.
 
 ### Crawler na Windows „zamrzne“
 
